@@ -1,0 +1,115 @@
+# 24/24 ONE WORLD — moteur de traduction de nuit (MADLAD-400 3B, Apache 2.0) sur machines GitHub gratuites (dépôt public).
+# © 2026 Sébastien Chevrier. Tous droits réservés.
+# Aucun secret. Chaque nuit (00 h 30 à la Réunion) :
+#   1. demande à la base les paires en attente (clé publique du site, fonction ow_moteur_a_faire : phrases inventées seulement) ;
+#   2. fabrique de nouvelles phrases métier (generateur.py) et complète jusqu'à PLAFOND paires ;
+#   3. traduit sur 6 machines en parallèle, vérifie chaque traduction (retraduction + langue détectée) ;
+#   4. dépose resultats.json et sources.json sur la branche moteur-resultats. La base vient les chercher à 04 h 30 UTC.
+name: moteur-nuit
+on:
+  schedule: [{ cron: "30 20 * * *" }]
+  workflow_dispatch:
+    inputs:
+      plafond: { description: "Nombre de paires", default: "12000" }
+permissions:
+  contents: write
+concurrency: { group: moteur-nuit, cancel-in-progress: false }
+env:
+  BASE: https://wsgcumnaltdinchsdovs.supabase.co
+  CLE: sb_publishable_FkPVBXxsT57oNonWUv16_g_9M0eIyxl
+  PLAFOND: ${{ inputs.plafond || '12000' }}
+  PARTS: "6"
+jobs:
+  preparer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paires en attente + nouvelles phrases
+        run: |
+          curl -s -m 120 -X POST "$BASE/rest/v1/rpc/ow_moteur_a_faire" -H "apikey: $CLE" -H "Content-Type: application/json" \
+               -d "{\"p_limite\": $PLAFOND}" -o attente.json || echo '[]' > attente.json
+          NUIT=$(( ( $(date -u +%s) - $(date -u -d 2026-12-05 +%s) ) / 86400 ))
+          python3 .github/moteur/generateur.py "$NUIT" 120 sources.json
+          python3 - <<'EOF'
+          import json, os
+          try:
+              att = json.load(open("attente.json", encoding="utf-8"))
+              if not isinstance(att, list): print("base :", str(att)[:300]); att = []
+          except Exception as e: print("base illisible :", e); att = []
+          plafond = int(os.environ["PLAFOND"])
+          langs = ["en","es","zh","hi","ar","bn","pt","ru","ur","id","de","ja","sw","mr","te","tr","ta","vi","ko","it","fa","pa","gu","th","pl","uk","tl","ms","ha","nl",
+                   "af","am","as","az","be","bg","bs","ca","ceb","cs","cy","da","el","es-MX","et","eu","fi","fj","ga","gl","gn","haw","he","hr","ht","hu","hy","ig","is","jv",
+                   "ka","kk","km","kn","ku","ky","lb","ln","lo","lt","lv","mg","mi","mk","ml","mn","mt","my","nb","ne","ny","om","or","ps","pt-BR","qu","rn","ro","rw","si",
+                   "sk","sl","sm","sn","so","sq","sr","st","su","sv","tg","ti","tk","to","uz","wo","xh","yo","zh-TW","zu"]
+          vus = {(p["fr"], p["lang"]) for p in att}
+          paires = att[:plafond]
+          for s in json.load(open("sources.json", encoding="utf-8")):
+              for l in langs:
+                  if len(paires) >= plafond: break
+                  if (s["texte"], l) not in vus: paires.append({"fr": s["texte"], "lang": l})
+          json.dump(paires, open("paires.json", "w", encoding="utf-8"), ensure_ascii=False)
+          print(f"BILAN attente={len(att)} total={len(paires)}")
+          EOF
+      - uses: actions/upload-artifact@v4
+        with: { name: entree, path: "paires.json\nsources.json" }
+  traduire:
+    needs: preparer
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: { part: [0, 1, 2, 3, 4, 5] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: entree }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Outils
+        run: pip install --quiet ctranslate2==4.9.2 sentencepiece==0.2.0 fasttext-wheel==0.9.2 "numpy<2" huggingface_hub==0.26.2
+      - name: Modèles (cache)
+        uses: actions/cache@v4
+        with: { path: modele, key: madlad3b-ct2-int8-v1 }
+      - name: Télécharger MADLAD-400 et GlotLID
+        run: |
+          python - <<'EOF'
+          from huggingface_hub import hf_hub_download
+          import os, shutil
+          os.makedirs("modele", exist_ok=True)
+          for f in ["model.bin", "config.json", "shared_vocabulary.json", "spiece.model"]:
+              if not os.path.exists(f"modele/{f}"):
+                  shutil.copy(hf_hub_download("Nextcloud-AI/madlad400-3b-mt-ct2-int8", f), f"modele/{f}")
+          shutil.copy(hf_hub_download("cis-lmu/glotlid", "model_v4_small.bin"), "glotlid.bin")
+          EOF
+      - name: Traduire ma part
+        run: |
+          python - <<'EOF'
+          import json
+          p = json.load(open("paires.json", encoding="utf-8"))
+          json.dump(p[${{ matrix.part }}::${{ env.PARTS }}], open("part.json", "w", encoding="utf-8"), ensure_ascii=False)
+          EOF
+          python .github/moteur/moteur.py part.json resultat-${{ matrix.part }}.json
+      - uses: actions/upload-artifact@v4
+        with: { name: "resultat-${{ matrix.part }}", path: "resultat-${{ matrix.part }}.json" }
+  deposer:
+    needs: traduire
+    if: always() && needs.traduire.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: r, merge-multiple: true }
+      - name: Déposer sur la branche moteur-resultats
+        run: |
+          python3 - <<'EOF'
+          import json, glob
+          tout = []
+          for f in sorted(glob.glob("r/resultat-*.json")): tout += json.load(open(f, encoding="utf-8"))
+          leger = [{"fr": x["fr"], "lang": x["lang"], "ok": x["ok"], **({"t": x["t"]} if x["ok"] else {})} for x in tout]
+          json.dump(leger, open("resultats.json", "w", encoding="utf-8"), ensure_ascii=False)
+          print(f"BILAN paires={len(tout)} gardees={sum(x['ok'] for x in tout)}")
+          EOF
+          git init -q d && cd d
+          git config user.name "robot ONE WORLD" && git config user.email "robot@users.noreply.github.com"
+          git checkout -q -b moteur-resultats && mv ../resultats.json . && cp ../r/sources.json . && git add resultats.json sources.json
+          git commit -qm "Moteur de nuit $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" moteur-resultats
