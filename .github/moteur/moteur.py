@@ -61,7 +61,7 @@ def main(entree, sortie):
         print("GlotLID indisponible :", e)
 
     def traduire(textes, cibles):
-        src = [[f"<2{c}>"] + sp.encode(t, out_type=str) for t, c in zip(textes, cibles)]
+        src = [sp.encode(f"<2{c}> {t}", out_type=str) + ["</s>"] for t, c in zip(textes, cibles)]  # MADLAD : jeton de langue + fin de phrase obligatoire
         out = tr.translate_batch(src, max_batch_size=LOT, beam_size=1, max_decoding_length=160, repetition_penalty=1.1)
         return [sp.decode(o.hypotheses[0]) for o in out]
 
