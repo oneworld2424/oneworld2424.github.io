@@ -306,6 +306,7 @@
   .duo.anim .who2{opacity:0;transition:opacity .45s ease;} .duo.anim .who2.on{opacity:1;}
   /* Fiche de présentation d'un espace (4 déc. 2026, Sébastien : chaque espace ouvre une présentation, pas une inscription). */
   .eco .tag{display:none;}
+  .fiche [hidden]{display:none!important;}
   .fiche{width:min(520px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;margin:auto;padding:26px 22px 24px;border-radius:22px;border:1px solid var(--line2);background:linear-gradient(180deg,var(--card),var(--bg2));color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.55);}
   .fiche::backdrop{background:rgba(3,9,15,.72);backdrop-filter:blur(3px);}
   .fiche[open]{display:flex;flex-direction:column;gap:10px;}
@@ -410,7 +411,7 @@
     <a href="pro/"><svg aria-hidden="true"><use href="#i-case"/></svg><span>Pro</span></a>
     <a href="tarifs/"><svg aria-hidden="true"><use href="#i-grid"/></svg><span>Tarifs</span></a>
   </nav>
-  <span class="tr"><a class="tarif-m" href="tarifs/">Tarifs</a><label class="lang" title="Langue · Language"><svg width="16" height="16" aria-hidden="true"><use href="#i-globe"/></svg><b id="langCode">FR</b><select id="langSel" aria-label="Langue · Language"></select></label><a class="btn green" href="pro/?offre=autre#contact"><svg aria-hidden="true"><use href="#i-add"/></svg><span class="long">Rejoindre</span><span class="short">Rejoindre</span></a></span>
+  <span class="tr"><a class="tarif-m" href="tarifs/">Tarifs</a><label class="lang" title="Langue · Language"><svg width="16" height="16" aria-hidden="true"><use href="#i-globe"/></svg><b id="langCode">FR</b><select id="langSel" aria-label="Langue · Language"></select></label><a class="btn green" href="../?app=1"><svg aria-hidden="true"><use href="#i-add"/></svg><span class="long">Rejoindre</span><span class="short">Rejoindre</span></a></span>
 </div></header>
 
 <main>
@@ -441,7 +442,7 @@
     <div class="apport">
       <article class="ph-card ph-star reveal"><img src="img/scan.webp" alt="" width="318" height="256" loading="lazy" decoding="async" /><div><h3><svg aria-hidden="true"><use href="#i-scan"/></svg><span>Scannez. Comprenez.</span></h3><p>Photographiez un papier, un panneau ou un menu : lisez-le dans votre langue.</p></div></article>
       <article class="ph-card reveal"><img src="img/messagerie.webp" alt="" width="308" height="256" loading="lazy" decoding="async" /><div><h3><svg aria-hidden="true"><use href="#i-msg"/></svg><span>Messagerie</span></h3><p>Vous écrivez dans votre langue, l'autre lit dans la sienne.</p></div></article>
-      <article class="ph-card reveal"><img src="img/partout.webp" alt="" width="312" height="256" loading="lazy" decoding="async" /><div><h3><svg aria-hidden="true"><use href="#i-globe"/></svg><span>Rien à installer pour commencer</span></h3><p>Elle s'ouvre dans le navigateur et s'installe d'un geste sur le téléphone.</p></div></article>
+      <article class="ph-card reveal"><img src="img/partout.webp" alt="" width="312" height="256" loading="lazy" decoding="async" /><div><h3><svg aria-hidden="true"><use href="#i-down"/></svg><span>Installez l'application</span></h3><p>Ouvrez-la puis appuyez sur « Installer l'application » : elle se pose sur votre écran d'accueil avec son icône, comme une application classique. Votre nom, votre langue, c'est prêt.</p></div></article>
     </div>
   </div></section>
 
@@ -592,7 +593,7 @@
   </div></section>
 </main>
 <dialog class="fiche" id="fiche" aria-labelledby="ficheNom">
-  <button type="button" class="fiche-x" id="ficheX" aria-label="Retour · Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="fiche-x" id="ficheX" aria-label="Fermer · Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <span class="sq" id="ficheIc"></span>
   <p class="fiche-nom notranslate" translate="no" id="ficheNom"></p>
   <h2 id="ficheTag"></h2>
@@ -603,7 +604,7 @@
     <a class="go" id="ficheDemo" href="#demo" hidden>Essayer la démo</a>
   </div>
 </dialog>
-<a class="dock btn orange" id="dock" href="../?app=1" data-ow-primary hidden><svg aria-hidden="true"><use href="#i-down"/></svg><span>Installer l'application</span></a>
+<a class="dock btn green" id="dock" href="../?app=1" data-ow-primary hidden><svg aria-hidden="true"><use href="#i-down"/></svg><span>Installer l'application</span></a>
 
 <footer><div class="wrap">
   <span>© 2026 Sébastien Chevrier, propriétaire exclusif. Tous droits réservés.</span>
