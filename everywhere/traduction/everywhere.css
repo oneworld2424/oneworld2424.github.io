@@ -472,3 +472,16 @@ html[data-theme="light"] .pp-card textarea,html.theme-light .pp-card textarea{ba
 /* ⚕️ Alerte santé / médicaments dans « Tout comprendre » (2 déc. 2026) */
 .pp-med{font-weight:800;font-size:1rem;line-height:1.45;padding:12px 14px;border-radius:14px;border:2px solid #ff6b6b;background:rgba(255,80,80,.12);color:#ffd2d2;margin:0 0 10px;}
 :root[data-theme="light"] .pp-med{color:#8a1010;background:#fff0f0;}
+
+/* Mini-applis de Voyage (cases façon WeChat) */
+.vy-apps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 16px;}
+.vy-app{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;padding:10px 4px;border-radius:16px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font:inherit;font-size:14px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;hyphens:auto;}
+.vy-app-ic{font-size:28px;line-height:1;}
+.vy-app:active{transform:scale(.97);}
+.vy-app:focus-visible{outline:3px solid #2ee07a;outline-offset:2px;}
+html.contrast-high .vy-app{border:2px solid var(--text);}
+.vy-appback{margin:0 0 10px;}
+.vy-bk-grid.one{grid-template-columns:1fr;}
+@media (min-width:600px){.vy-apps{grid-template-columns:repeat(4,1fr);}}
+.btn.mv-say{font-weight:700;background:#ff8a1f;background-image:linear-gradient(135deg,#ffa53d,#ff7a00);border-color:#ff7a00;color:#1a0d00;}
+html.contrast-high .btn.mv-say{background:#ff8a1f;border:2px solid var(--text);}
