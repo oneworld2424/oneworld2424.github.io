@@ -88,6 +88,7 @@
   .ctas{display:flex;flex-wrap:wrap;gap:14px;}
   .chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:22px 0 0;}
   .chips li{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);border-radius:999px;padding:7px 14px;font-size:14.5px;color:#d9ecf2;background:rgba(111,240,192,.04);}
+  .chips li[hidden]{display:none;}
   .chips li::before{content:"";width:13px;height:8px;border:solid var(--mint);border-width:0 0 2.4px 2.4px;transform:rotate(-45deg) translateY(-2px);}
   .globe-box{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;justify-self:center;}
   .globe-box::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(111,240,192,.28),rgba(111,240,192,.08) 70%,transparent);filter:blur(18px);}
@@ -424,7 +425,7 @@
         <a class="btn green big" href="../?app=1" data-ow-primary><svg aria-hidden="true"><use href="#i-down"/></svg><span>Installer l'application</span></a>
         <a class="btn ghost big" href="#demo"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Démo sans compte</span></a>
       </div>
-      <ul class="chips"><li>Gratuit</li><li>112 langues</li><li>Sans publicité intrusive</li><li>Sans carte bancaire</li></ul>
+      <ul class="chips"><li hidden>Gratuit</li><li>112 langues</li><li>Sans publicité intrusive</li><li hidden>Sans carte bancaire</li></ul>
       <p class="auto" id="autoTr" hidden>Traduction automatique</p>
     </div>
     <figure class="hero-ph"><img src="img/accueil.webp" alt="" width="519" height="484" decoding="async" fetchpriority="high" /></figure>
