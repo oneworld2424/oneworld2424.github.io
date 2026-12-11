@@ -26,7 +26,7 @@
 <script>(function(){try{var t=JSON.parse(localStorage.getItem("ew_prefs")||"{}")||{},e=document.documentElement;(t.text===1||t.text===2)&&e.setAttribute("data-ts",String(t.text)),t.contrast===!0&&e.classList.add("contrast-high"),t.motion===!0&&e.classList.add("motion-off");var d=["light","dark","auto"].indexOf(t.theme)!==-1?t.theme:"dark";e.classList.add("theme-"+d);var a=null;try{a=window.matchMedia("(prefers-color-scheme: dark)")}catch(r){a=null}if(window.OW_resolveTheme=function(r){return r==="auto"?a&&!a.matches?"light":"dark":r},e.setAttribute("data-theme",window.OW_resolveTheme(d)),a){var n=function(){e.classList.contains("theme-auto")&&e.setAttribute("data-theme",window.OW_resolveTheme("auto"))};try{a.addEventListener("change",n)}catch(r){try{a.addListener(n)}catch(i){}}}}catch(r){document.documentElement.setAttribute("data-theme","dark"),document.documentElement.classList.add("theme-dark")}})();</script>
 <script src="everywhere/micro.js?v=3" defer></script>
 <script src="everywhere/traduction/nuances.js?v=1" defer></script>
-<script src="everywhere/traduction/moteur.js?v=0.8.7" defer></script>
+<script src="everywhere/traduction/moteur.js?v=0.9.0" defer></script>
 <script src="everywhere/ecoute.js?v=0.8.5" defer></script>
 <script src="everywhere/choixlangue.js?v=0.8.5" defer></script>
 <meta name="theme-color" content="#101426" />
