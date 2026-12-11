@@ -1,0 +1,8 @@
+/* 24/24 ONE WORLD — police unique de l'appli (11 déc. 2026) : Inter (licence libre OFL 1.1, voir LICENCE-Inter-OFL.txt).
+   Sous-ensemble latin, latin étendu, grec et cyrillique ; les autres écritures (arabe, chinois, hindi…) gardent
+   la police du téléphone, en secours dans chaque pile de polices. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("inter-regular.woff") format("woff");}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500 650;font-display:swap;src:url("inter-semibold.woff") format("woff");}
+@font-face{font-family:"Inter";font-style:normal;font-weight:651 900;font-display:swap;src:url("inter-bold.woff") format("woff");}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;}
+h1,h2,h3{letter-spacing:-0.015em;}

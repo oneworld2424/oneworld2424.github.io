@@ -35,7 +35,7 @@ html[data-ts="2"] .pad{ zoom:1.3; }
 *{box-sizing:border-box;}
 html{height:100%;}
 body{margin:0;height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);
-  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%;overflow:hidden;}
+  font:16px/1.45 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%;overflow:hidden;}
 @supports (height:100dvh){ body{height:100dvh;} }
 /* Fond : bleu nuit uni (var(--bg)) ; les halos discrets viennent d'ambiance-terre.css (OW-WRITE-006, ancien fond violet retiré). */
 a{color:var(--teal);}
