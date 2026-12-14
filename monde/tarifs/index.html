@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <!-- 24/24 ONE WORLD — page Tarifs (grille des offres). © 2026 Sébastien Chevrier. Tous droits réservés. -->
 <title>Tarifs — 24/24 ONE WORLD</title>
-<meta name="description" content="ONE WORLD Plus : 1,99 € par mois, 2 mois offerts aux 50 premiers abonnés. ONE WORLD Pro pour les entreprises." />
+<meta name="description" content="ONE WORLD pour les hôtels : un seul abonnement, 35,90 € par mois pour toute l'équipe." />
 <meta name="theme-color" content="#000000" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="../../everywhere/logo.svg" type="image/svg+xml" />
@@ -53,7 +53,7 @@
   .top .btn{padding:11px 18px;font-size:15px;min-height:44px;}
 
   /* Ouverture */
-  .head{padding:64px 0 26px;text-align:center;}
+  .head{padding:24px 0 0;text-align:center;}
   .kicker{color:var(--mint);font-weight:800;font-size:15px;margin:0 0 12px;}
   .head h1{font-size:clamp(34px,5.6vw,64px);font-weight:800;letter-spacing:-.02em;max-width:16ch;margin:0 auto;}
   .head .sub{color:var(--muted);font-size:clamp(17px,1.9vw,21px);max-width:44ch;margin:18px auto 0;}
@@ -70,7 +70,7 @@
   .legend li{display:flex;align-items:center;gap:8px;}
 
   /* Cartes */
-  .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin-left:auto;margin-right:auto;gap:18px;margin-top:44px;margin-bottom:0;padding:0;list-style:none;}
+  .plans{display:grid;grid-template-columns:minmax(0,520px);justify-content:center;gap:18px;margin-top:44px;margin-bottom:0;padding:0;list-style:none;}
   .plan{--c:var(--free);position:relative;display:flex;flex-direction:column;min-height:860px;padding:30px 26px 28px;border:1px solid var(--line);border-radius:var(--r);
     background:linear-gradient(180deg,var(--card2),var(--card));overflow:hidden;}
   .plan::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:.9;}
@@ -79,10 +79,10 @@
   .plan.free{border-color:rgba(79,224,176,.38);box-shadow:0 0 0 1px rgba(79,224,176,.12),0 18px 60px rgba(79,224,176,.10);}
   .plan > *{position:relative;z-index:1;}
   .badge{align-self:flex-start;display:inline-block;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#000;background:var(--c);}
-  .plan h2{font-size:clamp(26px,2.2vw,31px);font-weight:800;margin-top:22px;}
-  .plan h2 .w{color:var(--c);}
-  .plan h2 .notranslate{white-space:nowrap;}
-  @media (min-width:1241px){.plan .alt{font-size:22px;} .plan h2{font-size:28px;}}
+  .plan :is(h1,h2){font-size:clamp(26px,2.2vw,31px);font-weight:800;margin-top:22px;}
+  .plan :is(h1,h2) .w{color:var(--c);}
+  .plan :is(h1,h2) .notranslate{white-space:nowrap;}
+  @media (min-width:1241px){.plan .alt{font-size:22px;} .plan :is(h1,h2){font-size:28px;}}
   .for{color:var(--ink);font-size:18px;font-weight:800;margin-top:18px;}
   .price{margin-top:18px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;}
   .price .amt{font-size:clamp(44px,4.4vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1;}
@@ -148,7 +148,7 @@
   @media (max-width:720px){
     .plans{grid-template-columns:minmax(0,1fr);gap:20px;}
     .plan{padding:28px 22px 26px;}
-    .head{padding-top:42px;}
+    .head{padding-top:0;}
     .tbl-hint{display:block;}
     .end{padding:26px 20px;}
   }
@@ -159,7 +159,7 @@
     tbody th{grid-column:1/-1;width:auto;position:static;border:0;padding:14px 14px 4px;}
     tbody td{border:0;padding:6px 14px 14px;}
     tbody td::before{content:attr(data-l);display:inline-block;margin-bottom:6px;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:800;color:#000;}
-    tbody td:nth-of-type(1)::before{background:var(--plus);} tbody td:nth-of-type(2)::before{background:var(--pro);}
+    tbody td:nth-of-type(1)::before{background:var(--plus);} tbody td:nth-of-type(2)::before{background:var(--pro);} tbody td:nth-of-type(3)::before{background:var(--ent);}
     tbody td span{display:block;overflow-wrap:anywhere;hyphens:auto;}
     .tbl-hint{display:none!important;}
   }
@@ -192,7 +192,7 @@
   }
   .top{background:rgba(5,10,16,.82);border-bottom-color:rgba(180,215,235,.12);}
   .ring{border-color:var(--mint);box-shadow:0 0 24px rgba(111,240,192,.25);}
-  .head{padding-top:76px;padding-bottom:34px;}
+  .head{padding-top:0;padding-bottom:0;}
   .head h1{letter-spacing:-.035em;}
   .central{
     border-color:rgba(111,240,192,.27);
@@ -297,7 +297,6 @@
   <nav class="menu" aria-label="Menu">
     <a href="../" data-t="navHome">Découvrir ONE WORLD</a>
     <a href="#offres" aria-current="page" data-t="navPrices">Tarifs</a>
-    <a href="#comparer" data-t="navCompare">Comparer</a>
   </nav>
   <span class="tr"><label class="lang"><b id="langCode">FR</b><select id="langSel" aria-label="Langue · Language"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ar">العربية</option><option value="mg">Malagasy</option></select></label><a class="btn green" href="../pro/?offre=autre#contact"><span class="long" data-t="join">Rejoindre</span><span class="short" aria-hidden="true"></span></a></span>
 </div></header>
@@ -305,109 +304,38 @@
 <main>
   <div class="wrap">
     <div class="head">
-      <p class="kicker" data-t="kicker">Tarifs</p>
-      <h1 data-t="h1">Choisissez votre expérience ONE WORLD</h1>
-      <p class="sub" data-t="sub">Communiquez, traduisez et découvrez le monde, dans toutes les langues.</p>
-      <p class="central" data-t="central">Un abonnement simple : Plus pour vous, Pro pour votre entreprise.</p>
-      <div class="notice" role="note"><svg aria-hidden="true"><use href="#i-info"/></svg><div><b data-t="nT">Ouverture le 24 décembre : réservez votre place</b><p data-t="nP">2 mois offerts aux 50 premiers abonnés, puis 1,99 € par mois.</p></div></div>
-      <div class="ladder"><p class="ladder-t" data-t="ladT">Un prix pour chacun</p><ul><li data-t="lad1">👤 Pour vous seul : Plus, 1,99 € par mois.</li><li data-t="lad2">🏢 Pour une entreprise : Pro, 14,90 € par employé et par mois.</li><li data-t="lad3">🏨 Pour un hôtel : 290 € par mois pour toute l'équipe, sans limite. C'est le prix de 20 employés : au-delà, le forfait revient moins cher.</li></ul></div>
       <p class="newlang" id="newLang" hidden>This page is shown in English until it is translated into your language.</p>
-      <ul class="legend">
-        <li><svg width="20" height="20" style="color:var(--free)" aria-hidden="true"><use href="#i-ok"/></svg><span data-t="lgOk">Disponible aujourd'hui</span></li>
-        <li><svg width="20" height="20" style="color:var(--dim)" aria-hidden="true"><use href="#i-soon"/></svg><span data-t="lgSoon">Bientôt dans l'application</span></li>
-      </ul>
     </div>
 
     <ul class="plans" id="offres" aria-label="Offres">
-      <!-- PLUS -->
-      <li class="plan plus" aria-labelledby="h-plus">
-        <span class="badge" data-t="bPlus">RECOMMANDÉ AUX PARTICULIERS</span>
-        <h2 id="h-plus"><span class="notranslate" translate="no">ONE WORLD</span> <span class="w notranslate" translate="no">Plus</span></h2>
-        <div class="gift-hero">
-          <p class="gift-big"><span aria-hidden="true">🎁 </span><span data-t="giftBig">2 mois offerts</span></p>
-          <p class="gift-sub" data-t="giftSub">pour les 50 premiers abonnés</p>
-          <div class="cd" id="cdPlus" role="timer" aria-live="off">
-            <p class="cd-l" id="cdLabel">Ouverture le 24 décembre dans</p>
-            <div class="cd-tiles" id="cdTiles">
-              <span class="cd-t"><b id="cdJ">--</b><i data-t="cdJ">jours</i></span>
-              <span class="cd-t"><b id="cdH">--</b><i data-t="cdH">heures</i></span>
-              <span class="cd-t"><b id="cdM">--</b><i data-t="cdM">min</i></span>
-              <span class="cd-t"><b id="cdS">--</b><i data-t="cdS">sec</i></span>
-            </div>
-          </div>
-        </div>
-        <p class="price price-after"><span class="then" data-t="thenPlus">puis</span> <span class="amt" data-t="pPlus2">1,99 €</span><span class="per" data-t="perMonth">/ mois</span></p>
-        <p class="alt" data-t="aPlus2">ou 19,90 € / an</p>
-        <p class="for" data-t="fPlus2">Pour voyager, travailler et aimer sans limite.</p>
+      <li class="plan ent" aria-labelledby="h-ent">
+        <span class="badge" data-t="bEnt4">HÔTELS ET ÉTABLISSEMENTS</span>
+        <h1 id="h-ent"><span class="notranslate" translate="no">ONE WORLD</span> <span class="w notranslate" translate="no">Enterprise</span></h1>
+        <p class="price"><span class="amt" data-t="pEnt4">35,90 €</span><span class="per" data-t="perMonth">/ mois</span></p>
+        <p class="for" data-t="fEnt4">Pour toute l'équipe de votre établissement.</p>
         <hr />
         <ul class="feats">
           <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="x3">📞 Appels traduits</span></li>
-          <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="x6">🎥 Visio traduite</span></li>
           <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="x5">💬 Messagerie traduite</span></li>
-          <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="x7">🤝 Face à face : conversation côte à côte</span></li>
-          <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="x2">✨ Traductions IA illimitées</span></li>
-          <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="x1">📷 Scans illimités : menus, panneaux, documents</span></li>
-          <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="x4">🗂️ Historique et recherche de vos traductions</span></li>
-          <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="x8">🧭 Découverte, Communauté, SOS et Apprendre</span></li>
-        </ul>
-        <div class="act">
-          <a class="btn c" href="../pro/?offre=plus#contact" data-t="wPlus2">Réserver ma place</a>
-          <small data-t="sNot">Ouverture prochaine : réservez votre place.</small>
-        </div>
-      </li>
-      <!-- PRO -->
-      <li class="plan pro" aria-labelledby="h-pro">
-        <span class="badge" data-t="bPro2">ENTREPRISES ET HÔTELS</span>
-        <h2 id="h-pro"><span class="notranslate" translate="no">ONE WORLD</span> <span class="w notranslate" translate="no">Pro</span></h2>
-        <p class="launch"><span data-t="launchTag">Prix de lancement −50 %</span></p>
-        <p class="price"><span class="amt" data-t="pPro3">14,90 €</span><span class="per" data-t="perUser2">/ utilisateur / mois</span></p>
-        <p class="alt small" data-t="aPro3">Puis 29 € par utilisateur. Hôtels : équipe illimitée à 290 € / mois, puis 490 €. Pour les 20 premiers établissements, prix garanti 12 mois.</p>
-        <p class="for" data-t="fPro3">Pour vendre et accueillir dans la langue de vos clients : 114 langues en ligne, 26 langues métier.</p>
-        <hr />
-        <ul class="feats">
-          <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="y7">📞 Appels, 🎥 visio et 💬 messagerie traduits, pour l'équipe et les clients</span></li>
+          <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="x6">🎥 Visio traduite</span></li>
           <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="y8">🤝 Face à face au comptoir</span></li>
-          <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="y9">✨ Traductions IA illimitées</span></li>
           <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="y1">📷 Scans illimités pour toute l'équipe</span></li>
-          <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="y2">🏨 Pack hôtellerie : 76 phrases instantanées, même sans réseau</span></li>
+          <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="y2">🏨 Pack hôtellerie : phrases d'accueil prêtes, même sans réseau</span></li>
           <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="y3">📱 QR d'accueil : le client écrit dans sa langue, vous répondez dans la vôtre</span></li>
+          <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="y9">✨ Traductions IA illimitées</span></li>
           <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="y4">👥 Équipe illimitée par établissement</span></li>
-          <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="y5">🛠️ Mise en place et accompagnement par le fondateur</span></li>
-          <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="y6">🔒 Contrat de protection des données (RGPD)</span></li>
+          <li class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="y6">🔒 Données protégées (RGPD)</span></li>
         </ul>
-        <p class="pilot" data-t="pil2">Pour démarrer : essai 3 mois à 290&nbsp;€, mise en place incluse. Places de lancement limitées.</p>
         <div class="act">
-          <a class="btn c" href="../pro/?offre=pro#contact" data-t="btnEnt">Contacter notre équipe</a>
+          <a class="btn c" href="../pro/?offre=enterprise#contact" data-t="btnEnt">Contacter notre équipe</a>
           <a class="sec" href="../pro/" data-t="seePro">Voir la page Pro</a>
         </div>
       </li>
     </ul>
 
-    <section id="comparer" aria-labelledby="h-cmp">
-      <div class="sh">
-        <p class="kicker" data-t="cmpK">Comparer</p>
-        <h2 id="h-cmp" data-t="cmpH">Plus ou Pro : ce qui change</h2>
-              </div>
-      <div class="tbl" role="region" aria-labelledby="h-cmp" tabindex="0">
-        <table>
-          <caption data-t="cmpH">Plus ou Pro : ce qui change</caption>
-          <thead><tr><th scope="col" data-t="colF">Fonctionnalité</th><th scope="col" class="p"><span class="notranslate" translate="no">Plus</span></th><th scope="col" class="o"><span class="notranslate" translate="no">Pro</span></th></tr></thead>
-          <tbody>
-            <tr><th scope="row" data-t="t5">Appels et visio traduits</th><td data-l="Plus"><span class="y" data-t="vInc">Inclus</span></td><td data-l="Pro"><span class="y" data-t="vInc">Inclus</span></td></tr>
-            <tr><th scope="row" data-t="r1">Messages traduits entre utilisateurs</th><td data-l="Plus"><span class="y" data-t="vInc">Inclus</span></td><td data-l="Pro"><span class="y" data-t="vInc">Inclus</span></td></tr>
-            <tr><th scope="row" data-t="r3">Conversation côte à côte</th><td data-l="Plus"><span class="y" data-t="vInc">Inclus</span></td><td data-l="Pro"><span class="y" data-t="vInc">Inclus</span></td></tr>
-            <tr><th scope="row" data-t="t2">Traductions IA</th><td data-l="Plus"><span class="y" data-t="vUnl">Illimité</span></td><td data-l="Pro"><span class="y" data-t="vUnl">Illimité</span></td></tr>
-            <tr><th scope="row" data-t="t3">📷 Scans de documents</th><td data-l="Plus"><span class="y" data-t="vUnl">Illimité</span></td><td data-l="Pro"><span class="y" data-t="vTeam">Illimité, toute l'équipe</span></td></tr>
-            <tr><th scope="row" data-t="t6">Historique et recherche des traductions</th><td data-l="Plus"><span class="y" data-t="vInc">Inclus</span></td><td data-l="Pro"><span class="y" data-t="vInc">Inclus</span></td></tr>
-            <tr><th scope="row" data-t="t7">Pack hôtellerie et QR d'accueil</th><td data-l="Plus"><span class="n" data-t="vNo">Non</span></td><td data-l="Pro"><span class="y" data-t="vInc">Inclus</span></td></tr>
-            <tr><th scope="row" data-t="t8">Mise en place et accompagnement</th><td data-l="Plus"><span class="n" data-t="vNo">Non</span></td><td data-l="Pro"><span class="y" data-t="vInc">Inclus</span></td></tr>
-            <tr><th scope="row" data-t="r17">Prix</th><td data-l="Plus"><span class="s" data-t="vP1b">1,99 € / mois ou 19,90 € / an</span></td><td data-l="Pro"><span class="s" data-t="vP2c">Lancement : 14,90 € / utilisateur / mois, hôtels 290 € / mois</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="tbl-hint" data-t="hint">Faites glisser le tableau pour voir toutes les offres.</p>
+    <section id="details">
       <div class="fine">
-        <p data-t="fine1b">Prix en euros, prix de lancement. Paiement à l'année : 2 mois offerts sur Plus et Pro.</p>
+        <p data-t="fine1b">Tous les prix sont mensuels, en euros.</p>
         <p data-t="fine3b">Traduction en ligne dans 114 langues. Phrases métier hors ligne dans 26 langues (hôtel et business).</p>
         <p><a href="../langues/" data-t="fine4">Voir la liste exacte des langues</a></p>
       </div>
@@ -429,8 +357,8 @@
   <span><a href="../../#cgu" data-t="cgu">Conditions</a> · <a href="../../#confidentialite" data-t="priv">Confidentialité</a> · <a href="../../#mentions" data-t="legal">Mentions légales</a></span>
 </div></footer>
 
-<script src="langues.js?v=1"></script>
-<script>(function(){"use strict";var r={skip:"Skip to the plans",navHome:"Discover ONE WORLD",navPrices:"Pricing",navCompare:"Compare",join:"Join",kicker:"Pricing",h1:"Choose your ONE WORLD experience",sub:"Communicate, translate and discover the world, in every language.",central:"One simple subscription: Plus for you, Pro for your business.",nT:"Opening 24 December: save your spot",nP:"2 months on us for the first 50 subscribers, then €1.99 a month.",lgOk:"Available today",lgSoon:"Coming soon to the app",fFree:"For everyone.",pFree:"€0",perMonth:"/ month",aFree:"No bank card, no time limit.",fr1:"Messaging and basic translation",fr2:"Calls and video calls, depending on available capabilities",fr3:"Side-by-side conversation",fr4:"Text translation",fr5:"Discovering languages",fr6:"Access to the living world",fr7:"A few document translations from photos",fr8:"Essential features available with no subscription",cFree:"Our gateway to the world.",btnFree:"Install the app",sFree:"No card needed, ready in two minutes.",bPlus:"RECOMMENDED FOR INDIVIDUALS",fPlus:"For regular users.",pPlus:"€5.99",aPlus:"or €59.90 / year",pl1:"Higher translation limits",pl2:"More documents photographed and translated",pl3:"OCR and automatic language detection, depending on available capabilities",pl4:"Advanced translation history",pl5:"Document organisation and search",pl6:"Extra personalisation",pl7:"Priority support, as resources allow",soon:"Coming soon",ask:"On request",nPlus:"The yearly plan works out at about two months free compared with the monthly price.",btnPlus:"Discover Plus",wPlus:"Get notified when it opens",sNot:"Opening soon: reserve your place.",bPro:"TEAMS AND BUSINESSES",fPro:"For professionals.",pPro:"€14.90",perUser:"/ user / month",aPro:"or €149 / user / year",po1:"Professional workspace",po2:"Member and team management",po3:"Central administration",po4:"Access and permission management",po5:"Advanced professional translation tools",po6:"Document organisation",po7:"Business invoicing",po8:"Professional support under contract",nPro:"Launch price, minimum number of seats agreed with you.",btnPro:"Choose Pro",seePro:"See the Pro page",sMail:"No online payment: leave your details and the team will reply.",moreSoon:"Coming soon",bEnt:"PALACES AND LARGE ACCOUNTS",fEnt:"For hotels, palaces and organisations: one plan per property, not per user.",pEnt:"From €290 / month",aEnt:"per property, unlimited staff",avail:"Available",pilEnt:"To get started: 3-month pilot for €290, one payment, setup included. Limited launch places.",en1:"Luxury hospitality pack: 76 instant phrases, even offline (native review to come)",en2:"Unlimited staff, no account per employee (morning, afternoon, night)",en3:"Welcome QR code in your property's colours",en4:"Set-up assistance",en5:"Support and availability defined by contract",en6:"Data processing agreement (GDPR) with your property",nEnt:"Proposed prices: hotel up to 50 rooms, €290 to €490 / month; palace with 100 rooms or more, €890 to €1,500 / month.",vEntP:"From €290 / property / month",btnEnt:"Contact our team",cmpK:"Compare",cmpP:"Exact limits will be announced at launch.",always:"Writing to your friends, translated, will always be free.",colF:"Feature",r1:"Translated messages between users",r2:"Calls and video calls",r3:"Side-by-side conversation",r4:"Discovering languages and the living world",r5:"Text translation",r6:"Photographed and translated documents",r7:"Automatic language detection",r8:"Advanced translation history",r9:"Document organisation and search",r10:"Personalisation",r11:"Workspace, members and teams",r12:"Administration, access and permissions",r13:"Business invoicing",r14:"Custom integrations",r15:"Support",r16:"Security and availability",r18:"Can be bought today",vInc:"Included",vCap:"Included, depending on available capabilities",vBase:"Included",vHigh:"Higher limit",vDef:"On request",vQuote:"Custom quote",vFew:"A few",vMore:"More",vNo:"No",vSoon:"Coming soon",vEss:"Essential",vExtra:"Extra, coming soon",vMail:"By email",vPrio:"Priority, as resources allow",vContract:"Under contract",vNeg:"Contractual, negotiated",vPol:"As described in the privacy policy",vSame:"Same as Free",vNeg2:"Negotiated commitments",vP0:"€0, forever",vP1:"€5.99 / month or €59.90 / year",vP2:"€14.90 / user / month or €149 / user / year",vFreeNow:"Free, open to everyone",vNotYet:"Soon",hint:"Swipe the table to see every plan.",fine1:"Prices are in euros. They are launch proposals and may change before the paid plans open.",fine2:"“Coming soon”: the feature is on its way to the app. It will only be billed once available.",fine3:"Automatic online translation in 114 languages, with uneven quality by language. Offline business phrases: complete in 26 languages (hotel and business), partial in the others. No translation has been reviewed by a native speaker yet.",fine4:"See the exact list of languages",endH:"Join the world today",endP:"A question about the plans? The team replies by email.",contact:"Contact the team",back:"Back to the showcase",copy:"© 2026 Sébastien Chevrier, exclusive owner. All rights reserved.",cgu:"Terms",priv:"Privacy",legal:"Legal notice",bFree:"FREE",aFree2:"No bank card.",fFree2:"To discover and talk to the world.",f1:"💬 Translated messaging with friends",f2:"✨ 30 AI translations a day",f3:"📷 3 scans a day: menu, sign, document",f4:"🤝 Face to face: side-by-side conversation",cdOpen:"Opens on December 24 in",cdSoon:"Opening very soon",giftBig:"2 months on us",giftSub:"for the first 50 subscribers",cdJ:"days",cdH:"hours",cdM:"min",cdS:"sec",thenPlus:"then",pPlus2:"€1.99",aPlus2:"or €19.90 / year",fPlus2:"To travel, work and love without limits.",x1:"📷 Unlimited scans: menus, signs, documents",x2:"✨ Unlimited AI translations",x3:"📞 Translated calls",x4:"🗂️ History and search of your translations",wPlus2:"Reserve my place",bPro2:"BUSINESSES AND HOTELS",pPro2:"Custom quote",aPro2:"From €14.90 / user / month (€149 / year), or €290 / month per property (€2,900 / year), unlimited staff.",fPro2:"To sell and welcome guests in every language.",y1:"📷 Unlimited scans for the whole team",y2:"🏨 Hospitality pack: 76 instant phrases, even offline",y3:"📱 Welcome QR: guests write in their language, you reply in yours",y4:"👥 Unlimited staff per property",y5:"🛠️ Setup and support by the founder",y6:"🔒 Data processing agreement (GDPR)",pil2:"To get started: 3-month trial for €290, setup included. Limited launch places.",cmpH:"Plus or Pro: what changes",t2:"AI translations",t3:"📷 Document scans",t5:"Translated calls and video",t6:"Translation history and search",t7:"Hospitality pack and welcome QR",t8:"Setup and support",r17:"Price",vUnl:"Unlimited",v30:"30 a day",v3:"3 a day",vTeam:"Unlimited, whole team",vP0b:"€0",vP1b:"€1.99 / month or €19.90 / year",vP2b:"Custom quote, from €14.90 / user / month",fine1b:"Prices in euros, launch prices. Yearly payment: 2 months free on Plus and Pro.",fine3b:"Online translation in 114 languages. Offline business phrases in 26 languages (hotel and business).",f5:"🧭 Discovery, Community, SOS and Learn",f6:"📞 Translated calls and 🎥 video: with Plus",x5:"💬 Translated messaging",x6:"🎥 Translated video calls",x7:"🤝 Face to face: side-by-side conversation",x8:"🧭 Discovery, Community, SOS and Learn",y7:"📞 Translated calls, 🎥 video and 💬 messaging, for your staff and guests",y8:"🤝 Face to face at the front desk",y9:"✨ Unlimited AI translations",pPro3:"€14.90",ladT:"A price for everyone",lad1:"👤 Just for you: Plus, €1.99 a month.",lad2:"🏢 For a business: Pro, €14.90 per employee per month.",lad3:"🏨 For a hotel: €290 a month for the whole team, with no limit. That is the price of 20 employees: beyond that, the flat rate costs less.",launchTag:"Launch price −50%",aPro3:"Then €29 per user. Hotels: unlimited team at €290 / month, then €490. For the first 20 properties, price locked for 12 months.",perUser2:"/ user / month",fPro3:"To sell and welcome guests in their language: 114 languages online, 26 business languages.",vP2c:"Launch: €14.90 / user / month, hotels €290 / month",title:"Pricing — 24/24 ONE WORLD"},l=[].slice.call(document.querySelectorAll("[data-t]")),s={};l.forEach(function(n){s[n.getAttribute("data-t")]=n.textContent}),s.title=document.title;function i(n,t){try{if(t===void 0)return localStorage.getItem(n);localStorage.setItem(n,t)}catch(e){return null}}function p(){for(var n=/[?&]lang=([A-Za-z-]{2,10})/.exec(location.search),t=[n&&n[1],i("ow_site_lang"),i("lc_uilang")].concat(navigator.languages||[navigator.language]),e=0;e<t.length;e++)if(t[e])return String(t[e]);return"fr"}function c(n){var t=window.OW_TARIFS_LANGS||{},e=n.toLowerCase().split("-")[0];(e==="rcf"||e==="mfe")&&(e="fr");var a=e==="fr"?"fr":t[e]?e:"en",o=a==="fr"?s:a==="en"?r:Object.assign({},r,t[a]);window.OW_CD_TXT={open:o.cdOpen||r.cdOpen,soon:o.cdSoon||r.cdSoon},document.documentElement.dir=a==="ar"?"rtl":"ltr",l.forEach(function(u){var d=u.getAttribute("data-t");o[d]!==void 0&&(u.textContent=o[d])}),document.title=o.title,document.documentElement.lang=a,document.getElementById("langCode").textContent=a.toUpperCase(),document.getElementById("langSel").value=a,document.getElementById("newLang").hidden=e===a}c(p()),document.getElementById("langSel").addEventListener("change",function(){i("ow_site_lang",this.value),c(this.value)})})();</script>
-<script>(function(){var i=Date.parse("2026-12-24T00:00:00+01:00"),u=document.getElementById("cdLabel"),c=document.getElementById("cdTiles");if(!u||!c)return;function n(e){return(e<10?"0":"")+e}function o(e,r){var t=document.getElementById(e);t&&(t.textContent=r)}function a(){var e=(document.documentElement.lang||"fr")==="fr",r=i-Date.now(),t=window.OW_CD_TXT||{};if(r<=0){u.textContent=e?"Ouverture très bientôt":t.soon||"Opening very soon",c.hidden=!0;return}var d=Math.floor(r/1e3);u.textContent=e?"Ouverture le 24 décembre dans":t.open||"Opens on December 24 in",o("cdJ",n(Math.floor(d/86400))),o("cdH",n(Math.floor(d%86400/3600))),o("cdM",n(Math.floor(d%3600/60))),o("cdS",n(d%60)),setTimeout(a,1e3)}a()})();</script>
+<script src="langues.js?v=3"></script>
+<script>!function(){"use strict";var e={central:"One subscription, built for hotels: €35.90 a month for the whole team.",nP:"2 months on us for the first 50 Basic subscribers, then €5.99 a month.",lad1:"👤 For you: Basic, €5.99 a month.",lad2:"🏢 For a business: Pro, €14.90 a month.",lad3:"🏨 For a hotel or venue: Enterprise, €35.90 a month.",bPro4:"BUSINESSES",bEnt4:"HOTELS AND VENUES",fEnt4:"For your whole team at your property.",eAll:"✨ Everything in ONE WORLD Pro",cmpH:"Basic, Pro or Enterprise: what changes",fine1b:"All prices are monthly, in euros.",pBasic:"€5.99",pPro3:"€14.90",pEnt4:"€35.90",vPB:"€5.99 / month",vPP:"€14.90 / month",vPE:"€35.90 / month",perMonth:"/ month",skip:"Skip to the plans",navHome:"Discover ONE WORLD",navPrices:"Pricing",navCompare:"Compare",join:"Join",kicker:"Pricing",h1:"Choose your ONE WORLD experience",sub:"Communicate, translate and discover the world, in every language.",nT:"Opening 24 December: save your spot",lgOk:"Available today",lgSoon:"Coming soon to the app",btnFree:"Install the app",bPlus:"RECOMMENDED FOR INDIVIDUALS",sNot:"Opening soon: reserve your place.",seePro:"See the Pro page",btnEnt:"Contact our team",cmpK:"Compare",colF:"Feature",r1:"Translated messages between users",r3:"Side-by-side conversation",vInc:"Included",vNo:"No",hint:"Swipe the table to see every plan.",fine4:"See the exact list of languages",endH:"Join the world today",endP:"A question about the plans? The team replies by email.",contact:"Contact the team",back:"Back to the showcase",copy:"© 2026 Sébastien Chevrier, exclusive owner. All rights reserved.",cgu:"Terms",priv:"Privacy",legal:"Legal notice",cdOpen:"Opens on December 24 in",cdSoon:"Opening very soon",giftBig:"2 months on us",giftSub:"for the first 50 subscribers",cdJ:"days",cdH:"hours",cdM:"min",cdS:"sec",thenPlus:"then",fPlus2:"To travel, work and love without limits.",x1:"📷 Unlimited scans: menus, signs, documents",x2:"✨ Unlimited AI translations",x3:"📞 Translated calls",x4:"🗂️ History and search of your translations",wPlus2:"Reserve my place",y1:"📷 Unlimited scans for the whole team",y2:"🏨 Hospitality pack: ready-made welcome phrases, even offline",y3:"📱 Welcome QR: guests write in their language, you reply in yours",y4:"👥 Unlimited staff per property",y6:"🔒 Data protected (GDPR)",t2:"AI translations",t3:"📷 Document scans",t5:"Translated calls and video",t6:"Translation history and search",t7:"Hospitality pack and welcome QR",r17:"Price",vUnl:"Unlimited",vTeam:"Unlimited, whole team",fine3b:"Online translation in 114 languages. Offline business phrases in 26 languages (hotel and business).",x5:"💬 Translated messaging",x6:"🎥 Translated video calls",x7:"🤝 Face to face: side-by-side conversation",x8:"🧭 Discovery, Community, SOS and Learn",y7:"📞 Translated calls, 🎥 video and 💬 messaging, for your staff and guests",y8:"🤝 Face to face at the front desk",y9:"✨ Unlimited AI translations",ladT:"A price for everyone",fPro3:"To sell and welcome guests in their language: 114 languages online, 26 business languages.",title:"Pricing — 24/24 ONE WORLD"},t=[].slice.call(document.querySelectorAll("[data-t]")),n={};function a(e,t){try{if(void 0===t)return localStorage.getItem(e);localStorage.setItem(e,t)}catch(n){return null}}function o(a){var o=window.OW_TARIFS_LANGS||{},r=a.toLowerCase().split("-")[0];"rcf"!==r&&"mfe"!==r||(r="fr");var s="fr"===r?"fr":o[r]?r:"en",i="fr"===s?n:"en"===s?e:Object.assign({},e,o[s]);window.OW_CD_TXT={open:i.cdOpen||e.cdOpen,soon:i.cdSoon||e.cdSoon},document.documentElement.dir="ar"===s?"rtl":"ltr",t.forEach((function(e){var t=e.getAttribute("data-t");void 0!==i[t]&&(e.textContent=i[t])})),document.title=i.title,document.documentElement.lang=s,document.getElementById("langCode").textContent=s.toUpperCase(),document.getElementById("langSel").value=s,document.getElementById("newLang").hidden=r===s}t.forEach((function(e){n[e.getAttribute("data-t")]=e.textContent})),n.title=document.title,o(function(){for(var e=/[?&]lang=([A-Za-z-]{2,10})/.exec(location.search),t=[e&&e[1],a("ow_site_lang"),a("lc_uilang")].concat(navigator.languages||[navigator.language]),n=0;n<t.length;n++)if(t[n])return String(t[n]);return"fr"}()),document.getElementById("langSel").addEventListener("change",(function(){a("ow_site_lang",this.value),o(this.value)}))}();</script>
+<script>!function(){var e=Date.parse("2026-12-24T00:00:00+01:00"),t=document.getElementById("cdLabel"),n=document.getElementById("cdTiles");function o(e){return(e<10?"0":"")+e}function r(e,t){var n=document.getElementById(e);n&&(n.textContent=t)}t&&n&&function d(){var c="fr"===(document.documentElement.lang||"fr"),u=e-Date.now(),a=window.OW_CD_TXT||{};if(u<=0)return t.textContent=c?"Ouverture très bientôt":a.soon||"Opening very soon",void(n.hidden=!0);var i=Math.floor(u/1e3);t.textContent=c?"Ouverture le 24 décembre dans":a.open||"Opens on December 24 in",r("cdJ",o(Math.floor(i/86400))),r("cdH",o(Math.floor(i%86400/3600))),r("cdM",o(Math.floor(i%3600/60))),r("cdS",o(i%60)),setTimeout(d,1e3)}()}();</script>
 </body>
 </html>
