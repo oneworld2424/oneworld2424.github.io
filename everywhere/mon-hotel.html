@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'">
+<title>Mon hôtel · 24/24 ONE WORLD</title>
+<!-- © 2026 Sébastien Chevrier. Tous droits réservés.
+     « Mon hôtel » : l'hôtelier crée son hôtel tout seul, voit s'il est actif, et va à son QR et à son équipe.
+     Le fondateur y voit tous les hôtels et les active. Règles dans la base : supabase/37-invite-hotel.sql. -->
+<style>
+  :root { --bg: #07131d; --card: #0d1f2d; --txt: #e8f1f5; --muted: #9db3bf; --acc: #4fe0b0; --line: #1c3442; --rouge: #ff8a80; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--txt); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.35rem; margin: 8px 0 16px; }
+  h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 0 0 14px; }
+  label { display: block; margin: 10px 0 4px; color: var(--muted); font-size: .9rem; }
+  input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: #0a1923; color: var(--txt); font-size: 1rem; }
+  button, a.btn { display: block; width: 100%; margin-top: 12px; padding: 13px; border: 0; border-radius: 12px; background: var(--acc); color: #05221a; font-weight: 700; font-size: 1rem; min-height: 44px; text-align: center; text-decoration: none; }
+  button.sec, a.sec { background: transparent; color: var(--txt); border: 1px solid var(--line); }
+  button.petit { width: auto; display: inline-block; margin: 6px 6px 0 0; padding: 8px 12px; font-size: .9rem; min-height: 40px; }
+  button:disabled { opacity: .6; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  .ok { color: var(--acc); } .ko { color: var(--rouge); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  a { color: var(--acc); }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="../">← 24/24 ONE WORLD</a></p>
+  <h1>🏨 Mon hôtel</h1>
+  <section class="card" id="zone"><p class="muted">Chargement…</p></section>
+  <section class="card" id="admin" hidden>
+    <h2>Tous les hôtels (fondateur)</h2>
+    <ul id="hotels"></ul>
+  </section>
+  <p class="muted" id="msg" role="status" aria-live="polite"></p>
+</main>
+<script src="config.js"></script>
+<script src="connect.js"></script>
+<script src="mon-hotel.js"></script>
+</body>
+</html>

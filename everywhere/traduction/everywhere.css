@@ -441,6 +441,10 @@ html.theme-light .tr-mid{background:rgba(255,255,255,.96);}
 .pp-shutter span{display:block;width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#6ff0c0,var(--pp-acc) 45%,var(--pp-acc2));box-shadow:0 6px 20px rgba(34,211,197,.35);}
 .pp-shutter:active span{transform:scale(.9);}
 .pp-shutter:focus-visible{outline:3px solid var(--pp-acc);outline-offset:3px;}
+.pp-shoot-wrap{position:relative;display:block;width:76px;height:76px;}
+.pp-shoot-in{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);opacity:0;cursor:pointer;z-index:2;font-size:0;border-radius:50%;}
+.pp-shoot-wrap:has(.pp-shoot-in:active) .pp-shutter span{transform:scale(.9);}
+.pp-shoot-wrap:has(.pp-shoot-in:focus-visible) .pp-shutter{outline:3px solid var(--pp-acc);outline-offset:3px;}
 .pp-shoot-t{margin:0;font-weight:800;font-size:16px;color:var(--text);}
 .pp-cam{margin:0;width:100%;position:relative;}
 .pp-cam video{display:block;width:100%;height:min(62vh,520px);object-fit:cover;background:#000;}

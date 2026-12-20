@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://*.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Affichette · 24/24 ONE WORLD</title>
 <!-- © 2026 Sébastien Chevrier. Tous droits réservés.
-     Affichette à imprimer pour un établissement (hôtel, restaurant, office de tourisme, commerce) : QR code qui ouvre
+     Affichette à imprimer pour un établissement (hôtel, restaurant, office de tourisme, commerce) : QR code client sans compte (client.html?h=CLE, SQL 37) qui ouvre
      24/24 ONE WORLD (avec le code d'accès de l'établissement s'il y en a un), accroche en 10 langues, mention du comptoir.
      Tout est fabriqué dans le téléphone : rien n'est envoyé. QR code : qrcode-generator 1.4.4 (Kazuhiko Arase, licence MIT),
      copie locale dans vendor/. -->
@@ -63,16 +63,20 @@
 <div class="outil">
   <p><a href="./etablissement.html">← Établissement</a></p>
   <h1>🖨️ Mon affichette</h1>
-  <p class="muted">À poser au comptoir, à la réception, sur les tables ou dans les chambres. Vos clients scannent le QR code et parlent avec vous dans leur langue. Rien n'est envoyé : l'affichette est fabriquée sur ce téléphone.</p>
+  <p class="muted">À poser à la réception, dans les chambres ou au petit-déjeuner. Le client scanne, choisit sa langue et vous écrit, sans compte et sans rien installer. Vous lui répondez depuis votre Messagerie, dans votre langue. Son accès dure 7 jours et vous pouvez le couper.</p>
   <div class="card">
-    <label for="nom">Nom de l'établissement (facultatif)</label>
+    <p class="muted" id="etat" role="status">Connexion au compte de l'hôtel…</p>
+    <label for="nom">Nom de l'établissement</label>
     <input id="nom" maxlength="60" autocomplete="off" placeholder="Hôtel du Port">
-    <label for="code">Code d'accès de l'établissement (facultatif)</label>
-    <input id="code" maxlength="64" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Laisser vide si l'appli est ouverte à tous">
     <label for="format">Format</label>
-    <select id="format"><option value="a4">A4 (comptoir, vitrine)</option><option value="a5">A5 (table, chambre)</option></select>
+    <select id="format"><option value="a4">A4 (réception, vitrine)</option><option value="a5">A5 (chambre, table)</option></select>
     <div class="row"><button class="prim" id="imprimer">🖨️ Imprimer / PDF</button><button class="sec" id="copier">Copier le lien du QR</button></div>
     <p class="muted" id="msg" role="status" aria-live="polite"></p>
+  </div>
+  <div class="card" id="clientsCarte" hidden>
+    <h2 style="font-size:1.05rem;margin:0 0 6px">Clients connectés (30 derniers jours)</h2>
+    <ul id="clients" style="list-style:none;margin:0;padding:0"></ul>
+    <button class="sec" id="nouvelleCle" hidden>Nouveau QR (l'ancien ne fera plus entrer personne)</button>
   </div>
   <p class="muted">Astuce : « Imprimer » puis « Enregistrer au format PDF » pour l'envoyer à un imprimeur ou par e-mail.</p>
 </div>
@@ -81,7 +85,7 @@
   <div class="marque"><img src="logo.svg" alt="">24/24 ONE WORLD</div>
   <p class="etab" id="aEtab"></p>
   <h2 class="titre">On se comprend.<br>Dans votre langue.</h2>
-  <p class="sous">Scannez · Parlez · Nous vous répondons</p>
+  <p class="sous">Scannez · Écrivez ou parlez · Nous vous répondons</p>
   <div class="qr" id="qr" role="img" aria-label="QR code vers 24/24 ONE WORLD"></div>
   <div class="langs">
     <span lang="en">🇬🇧 Scan me, speak your language</span>
@@ -95,9 +99,11 @@
     <span lang="ar" dir="rtl">امسح الرمز وتحدّث بلغتك 🇸🇦</span>
     <span lang="ko">🇰🇷 스캔하고 모국어로 말하세요</span>
   </div>
-  <p class="pied"><b>Traduction automatique · Automatic translation.</b> Votre voix est transformée en texte puis traduite ; rien n'est enregistré. Your voice is turned into text and translated; nothing is recorded.<br>Pour un sujet important (santé, argent, papiers), demandez une vérification. · For important matters, ask for a check.</p>
+  <p class="pied"><b>Traduction automatique · Automatic translation.</b> Votre voix est transformée en texte puis traduite ; rien n'est enregistré. Your voice is turned into text and translated; nothing is recorded.<br>Pour un sujet important (argent, contrat, papiers), demandez une vérification. · For important matters, ask for a check.</p>
 </article>
 
+<script src="config.js"></script>
+<script src="connect.js"></script>
 <script src="vendor/qrcode-generator-1.4.4.js"></script>
 <script src="affiche.js"></script>
 </body>
