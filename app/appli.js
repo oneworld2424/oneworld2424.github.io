@@ -191,7 +191,7 @@
           var l = r.texte.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean), add = function (x, y) { var e = document.createElement("p"), q = document.createElement("small"); e.dir = q.dir = "auto"; e.lang = to; e.textContent = x; q.textContent = y; e.append(q); $("lines").append(e); all.push(x); };
           if (l.length === g.length) g.forEach(function (x, k) { paintOn(x.b, l[k]); add(l[k], x.s); });
           else { paintOn(g.reduce(function (z, x) { return { x0: Math.min(z.x0, x.b.x0), y0: Math.min(z.y0, x.b.y0), x1: Math.max(z.x1, x.b.x1), y1: Math.max(z.y1, x.b.y1) }; }, g[0].b), r.texte.replace(/\s+/g, " ")); add(r.texte, g.map(function (x) { return x.s; }).join(" ")); }
-          $("lines").hidden = false; }); }); }, Promise.resolve());
+          if (l.length !== g.length) $("lines").hidden = false; }); }); }, Promise.resolve());
       }).then(function () { busy = false; if (n !== job) return; said = all.join(". "); sm.textContent = ""; $("ray").style.display = "none"; $("ssay").hidden = !voiced(to); $("ssay").dataset.c = to; buzz([12, 40, 24]); }, function (e) { busy = false; if (n !== job) return; $("ray").style.display = "none"; sm.textContent = why(e); });
     }).catch(function () { $("ray").style.display = "none"; auto = false; err(navigator.onLine === false ? t("net") : t("photo")); });
   }
