@@ -43,16 +43,19 @@ header img{width:36px;height:36px;border-radius:50%}
 .tools{display:flex;gap:10px;min-height:46px;margin-top:10px}
 .r{width:46px;height:46px;border-radius:23px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line)}
 #chk{color:#ffd84a;font-size:26px;font-weight:700;line-height:1}
-.dock{display:grid;grid-template-columns:1fr 64px 1fr;gap:10px;padding:4px 16px max(16px,env(safe-area-inset-bottom));background:var(--bg)}
+.dock{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 16px 10px;background:var(--bg)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px 10px max(8px,env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+.tabs button,.tabs a{pointer-events:auto;min-height:56px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--soft);text-decoration:none;font-weight:600;font-size:14px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.tabs .now{color:var(--mint);background:var(--card2)}
 .mic{height:76px;border-radius:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:700;font-size:14px;line-height:1.15;background:var(--card2);border:1px solid var(--line);overflow:hidden;padding:0 10px}
 .mic svg{width:28px;height:28px}
-.mic span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mic span,.mic small{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mic{flex-direction:row;gap:10px;justify-content:center}.mic>div{min-width:0;text-align:start;display:grid}.mic span{font-size:17px}.mic small{font-size:13px;font-weight:600;opacity:.85}
 #mme{background:var(--grad);color:#04231a;border:0}
 .mic.on{animation:pulse 1.15s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.05);filter:brightness(1.25)}}
-.shot{position:relative;height:64px;align-self:center;border-radius:32px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;pointer-events:auto}
-.shot input,.alt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
-.shot:has(:focus-visible),.alt:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.alt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.alt:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
 dialog{width:min(100%,640px);max-width:none;max-height:92dvh;margin:auto auto 0;border:0;border-radius:28px 28px 0 0;padding:18px 16px max(18px,env(safe-area-inset-bottom));background:var(--card);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
 dialog[open]{animation:rise .32s cubic-bezier(.2,.9,.3,1)}
 @keyframes rise{from{transform:translateY(60px);opacity:0}}
@@ -71,12 +74,13 @@ select,#find{display:block;width:100%;height:50px;border-radius:25px;border:1px 
 .links a{display:flex;align-items:center;min-height:46px;color:var(--ink)}
 #wt{display:block;width:100%;height:132px;border-radius:20px;border:2px solid var(--mint);background:var(--bg);padding:14px 16px;font-size:21px;resize:none}
 .go{width:100%;min-height:58px;margin-top:12px;border-radius:29px;background:var(--grad);color:#04231a;font-weight:700;font-size:18px}
+.alt.cam{flex-direction:column;gap:8px;min-height:150px;border-radius:28px;background:var(--grad);color:#04231a;font-size:20px;margin-bottom:10px}.alt.cam svg{width:46px;height:46px}
 .alt{position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:26px;background:var(--card2);overflow:hidden;font-weight:600}
 #prev{display:block;width:100%;max-height:30dvh;object-fit:contain;border-radius:18px;background:#000;margin:12px 0}
 #lines p{margin:0;padding:12px 0;border-top:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font-size:20px;font-weight:600;line-height:1.3}
 #lines small{display:block;font-size:15px;font-weight:400;color:var(--soft);margin-top:4px}
 #sm{margin:12px 0;font-weight:600;color:var(--mint)}
-@media(max-height:600px){.mic{height:60px}.tools{margin-top:6px}header{padding:6px 14px}}
+@media(max-height:600px){.mic{height:56px}.tabs button,.tabs a{min-height:46px}.tools{margin-top:6px}header{padding:6px 14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,dialog[open]{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -88,19 +92,20 @@ select,#find{display:block;width:100%;height:50px;border-radius:25px;border:1px 
 <p id="big"></p><p id="small"></p><p id="back" hidden></p>
 <div class="tools"><button class="r" id="wr" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L20 7l-3-3L5 16z"/></svg></button><button class="r" id="sp" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 8a5 5 0 0 1 0 8"/></svg></button><button class="r" id="fl" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 3v5h-5M20 15a8 8 0 0 1-14 3l-2-2M4 21v-5h5"/></svg></button><button class="r" id="chk" type="button" hidden>≈</button></div>
 </section>
-<nav class="dock"><button class="mic" id="mme" type="button"></button><label class="shot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><input type="file" id="cam" accept="image/*" capture="environment"></label><button class="mic" id="myou" type="button"></button></nav>
+<nav class="dock"><button class="mic" id="mme" type="button"></button><button class="mic" id="myou" type="button"></button></nav>
+<nav class="tabs"><button type="button" class="now" id="t1" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4"/></svg><span></span></button><button type="button" id="t2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg><span>Scan</span></button><a id="t3" href="../?b=msg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg><span></span></a></nav>
 </main>
 <dialog id="world"><div class="head"><label><span id="lmine"></span><select id="me"></select></label><button class="r" type="button" data-x><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><input id="find" type="search" autocomplete="off"><div id="all"></div><nav class="links"><a href="../?app=1" id="a0"></a><a href="../monde/pro/">Pro</a><a href="../#cgu" id="a1"></a><a href="../#confidentialite" id="a2"></a><a href="../#mentions" id="a3"></a></nav></dialog>
 <dialog id="write"><form id="wf"><div class="head"><b id="wl"></b><button class="r" type="button" data-x><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><textarea id="wt" maxlength="200"></textarea><button class="go" id="wgo"></button></form></dialog>
-<dialog id="scan"><div class="head"><b id="sl"></b><button class="r" type="button" data-x><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><img id="prev" alt="" hidden><p id="sm" role="status"></p><div id="lines"></div><label class="alt"><span id="spick"></span><input type="file" id="pick" accept="image/*"></label></dialog>
+<dialog id="scan"><div class="head"><b id="sl"></b><button class="r" type="button" data-x><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><label class="alt cam" id="camb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Scan</span><input type="file" id="cam" accept="image/*" capture="environment"></label><img id="prev" alt="" hidden><p id="sm" role="status"></p><div id="lines"></div><label class="alt"><span id="spick"></span><input type="file" id="pick" accept="image/*"></label></dialog>
 <script>/* Clé publique « anon », origine contrôlée et plafonnée par le serveur. */window.OW_DEMO={url:"https://wsgcumnaltdinchsdovs.supabase.co/functions/v1/ow-translate?demo=1",headers:{Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndzZ2N1bW5hbHRkaW5jaHNkb3ZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA3NzI3NDksImV4cCI6MjEwNjM0ODc0OX0.OOq5sII7a5_KJWe5E0czhSSuyaQP4gTPFYNv_LhS68s",apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndzZ2N1bW5hbHRkaW5jaHNkb3ZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA3NzI3NDksImV4cCI6MjEwNjM0ODc0OX0.OOq5sII7a5_KJWe5E0czhSSuyaQP4gTPFYNv_LhS68s"}};</script>
 <script src="../everywhere/config.js"></script>
 <script src="../everywhere/traduction/langues.js"></script>
 <script src="../everywhere/micro.js?v=3"></script>
 <script src="../everywhere/traduction/nuances.js?v=1"></script>
 <script src="moteur.js?v=1"></script>
-<script src="mots.js?v=1"></script>
+<script src="mots.js?v=2"></script>
 <script src="globe.js?v=1"></script>
-<script src="appli.js?v=2"></script>
+<script src="appli.js?v=3"></script>
 </body>
 </html>

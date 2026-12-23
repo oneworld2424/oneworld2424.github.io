@@ -53,17 +53,19 @@
   function small(x, c) { $("small").textContent = x || ""; $("small").lang = c || L.me; $("small").dir = "auto"; }
   function tools() { $("sp").hidden = $("fl").hidden = !last; $("chk").hidden = !last || !last.weak; $("back").hidden = true; $("back").textContent = ""; }
   function mics() {
-    [["mme", "me"], ["myou", "you"]].forEach(function (x) { var b = $(x[0]), on = side === x[1], c = L[x[1]], n = document.createElement("span"); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.innerHTML = on ? END : voiced(c) ? MIC : PEN; n.textContent = W[c].n; n.lang = c; b.append(n); });
+    [["mme", "me"], ["myou", "you"]].forEach(function (x) { var b = $(x[0]), on = side === x[1], c = L[x[1]], n = document.createElement("span"); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.innerHTML = on ? END : voiced(c) ? MIC : PEN; var d = document.createElement("div"), m = document.createElement("small"); n.textContent = W[c].say; m.textContent = W[c].n; n.lang = m.lang = c; if (on) n.textContent = "…"; d.append(n, m); b.append(d); b.setAttribute("aria-label", W[c].say + ", " + W[c].n); });
   }
   function idle() { last = null; tools(); $("app").classList.remove("flip"); globe.stop(); globe.shrink(false); big(W[L.you].n, L.you, "in"); small(mine(L.you) === W[L.you].n ? "" : mine(L.you)); }
   function count() { $("nlit").textContent = Object.keys(lit).length; globe.light(lit); }
   function paint() {
-    document.documentElement.lang = L.me; globe.home(L.me); globe.select(L.you); mics(); count();
+    document.documentElement.lang = L.me; globe.home(L.me); globe.select(L.you); mics(); labels(); count();
     $("lmine").textContent = t("mine"); $("find").placeholder = t("find"); $("find").setAttribute("aria-label", t("find")); $("wgo").textContent = t("tr"); $("spick").textContent = t("pick"); $("a0").textContent = t("acc"); t("legal").forEach(function (x, i) { $("a" + (i + 1)).textContent = x; });
     [["wr", "tr"], ["cam", "pick"], ["pick", "pick"], ["lit", "find"]].forEach(function (x) { $(x[0]).setAttribute("aria-label", t(x[1])); }); $("sp").setAttribute("aria-label", "♪ " + W[L.you].n); $("fl").setAttribute("aria-label", "↻"); $("chk").setAttribute("aria-label", "≈ " + W[L.me].n);
     document.querySelectorAll("[data-x]").forEach(function (b) { b.setAttribute("aria-label", t("close")); });
   }
+  function labels() { $("t1").lastChild.textContent = t("say"); $("t3").lastChild.textContent = t("msg"); }
   function quiet() { var c = ctl; ctl = null; side = ""; if (c) c.annuler(); O.arreterLecture(); mics(); }
+  function scanner() { quiet(); job++; $("lines").textContent = ""; $("sm").textContent = ""; $("prev").hidden = true; $("sl").textContent = W[L.you].n + " → " + W[L.me].n; open($("scan")); $("scan").scrollTop = 0; }
   function choose(c) { if (!known(c)) return; quiet(); run++; if (c === L.me) L.me = L.you; L.you = c; put("ow_me", L.me); put("ow_you", L.you); buzz(16); paint(); idle(); globe.go(c); globe.burst(c); }
   function setMine(c) { quiet(); run++; if (c === L.you) L.you = L.me; L.me = c; put("ow_me", L.me); put("ow_you", L.you); paint(); idle(); globe.go(L.you); list(); }
   function why(e) { var c = e && e.message; return c === "OFFLINE" || c === "NETWORK" || c === "TIMEOUT" ? t("net") : /LIMIT|QUOTA|FULL/.test(c || "") ? t("limit") : t("retry"); }
@@ -100,6 +102,7 @@
   }
 
   $("mme").onclick = function () { talk("me"); }; $("myou").onclick = function () { talk("you"); };
+  $("t2").onclick = scanner; $("t1").onclick = function () { talk("me"); };
   $("wr").onclick = function () { write("me"); }; $("wf").onsubmit = function (e) { e.preventDefault(); var x = $("wt").value; if (!x.trim()) { $("wt").focus(); return; } $("write").close(); send(writer, x); };
   $("wt").onkeydown = function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("wf").requestSubmit(); } };
   $("sp").onclick = function () { if (last) read(last.out, last.to, true); }; $("fl").onclick = function () { $("app").classList.toggle("flip"); };
