@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<!-- 24/24 ONE WORLD : le globe est l'appli. On fait tourner le monde, on s'arrête sur une langue, on parle. © 2026 Sébastien Chevrier. Tous droits réservés. -->
+<meta name="robots" content="noindex">
+<title>24/24 ONE WORLD</title>
+<meta name="description" content="24/24 ONE WORLD : faites tourner le monde, parlez, on vous comprend. 114 langues.">
+<meta name="theme-color" content="#050d15">
+<link rel="icon" href="../everywhere/logo.svg" type="image/svg+xml">
+
+<link rel="apple-touch-icon" href="../everywhere/icons/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="24/24 ONE WORLD"><meta property="og:title" content="24/24 ONE WORLD">
+<meta property="og:image" content="https://oneworld2424.github.io/one-world-apercu.png">
+<link rel="stylesheet" href="../polices/polices.css">
+<style>
+:root{color-scheme:dark;--bg:#050d15;--card:#0d1f2d;--card2:#143042;--line:#78bed22e;--mint:#6ff0c0;--grad:linear-gradient(180deg,#86f7d0,#3fd3a0);--ink:#f2fbff;--soft:#a9c0cc}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#g{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.app{position:fixed;inset:0;max-width:640px;margin:auto;display:flex;flex-direction:column;pointer-events:none}
+.app button{pointer-events:auto}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;font-weight:700;font-size:15px}
+header img{width:36px;height:36px;border-radius:50%}
+#lit{margin-inline-start:auto;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;background:#0d1f2dd9;border:1px solid var(--line);font-variant-numeric:tabular-nums}
+#lit b{color:var(--mint)}
+.say{margin-top:auto;padding:46px 20px 12px;background:linear-gradient(transparent,var(--bg) 34%);transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+.flip .say{transform:rotate(180deg);background:var(--bg);padding:16px 20px}
+#big{margin:0;max-height:31dvh;overflow-y:auto;pointer-events:auto;font-weight:700;font-size:clamp(27px,8.4vw,46px);line-height:1.13;letter-spacing:-.02em;overflow-wrap:anywhere;color:var(--mint)}
+#big.long{font-size:clamp(20px,5.8vw,30px);line-height:1.22}
+#big.in{animation:in .5s cubic-bezier(.2,.9,.3,1)}
+@keyframes in{from{opacity:0;transform:translateY(-34px) scale(.94);filter:blur(7px)}}
+#small{margin:8px 0 0;color:var(--soft);font-size:17px;max-height:13dvh;overflow-y:auto;pointer-events:auto;overflow-wrap:anywhere}
+#back{margin:8px 0 0;color:#ffd84a;font-size:16px;overflow-wrap:anywhere}
+.tools{display:flex;gap:10px;min-height:46px;margin-top:10px}
+.r{width:46px;height:46px;border-radius:23px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line)}
+#chk{color:#ffd84a;font-size:26px;font-weight:700;line-height:1}
+.dock{display:grid;grid-template-columns:1fr 64px 1fr;gap:10px;padding:4px 16px max(16px,env(safe-area-inset-bottom));background:var(--bg)}
+.mic{height:76px;border-radius:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:700;font-size:14px;line-height:1.15;background:var(--card2);border:1px solid var(--line);overflow:hidden;padding:0 10px}
+.mic svg{width:28px;height:28px}
+.mic span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mme{background:var(--grad);color:#04231a;border:0}
+.mic.on{animation:pulse 1.15s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05);filter:brightness(1.25)}}
+.shot{position:relative;height:64px;align-self:center;border-radius:32px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;pointer-events:auto}
+.shot input,.alt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.shot:has(:focus-visible),.alt:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+dialog{width:min(100%,640px);max-width:none;max-height:92dvh;margin:auto auto 0;border:0;border-radius:28px 28px 0 0;padding:18px 16px max(18px,env(safe-area-inset-bottom));background:var(--card);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+dialog[open]{animation:rise .32s cubic-bezier(.2,.9,.3,1)}
+@keyframes rise{from{transform:translateY(60px);opacity:0}}
+dialog::backdrop{background:#02070bcc}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.head label{flex:1;font-size:14px;color:var(--soft)}
+.head .r{margin-inline-start:auto;background:var(--card2)}
+select,#find{display:block;width:100%;height:50px;border-radius:25px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px;font-size:17px}
+.head select{margin-top:4px}option{background:#fff;color:#000}
+#all{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+#all button{min-height:58px;text-align:start;padding:8px 14px;border-radius:18px;background:var(--bg);border:1px solid var(--line);font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+#all small{display:block;font-weight:400;color:var(--soft)}
+#all .ok{border-color:var(--mint);color:var(--mint)}
+#all [aria-pressed=true]{background:var(--grad);color:#04231a}#all [aria-pressed=true] small{color:#04231a}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;padding-top:8px;border-top:1px solid var(--line)}
+.links a{display:flex;align-items:center;min-height:46px;color:var(--ink)}
+#wt{display:block;width:100%;height:132px;border-radius:20px;border:2px solid var(--mint);background:var(--bg);padding:14px 16px;font-size:21px;resize:none}
+.go{width:100%;min-height:58px;margin-top:12px;border-radius:29px;background:var(--grad);color:#04231a;font-weight:700;font-size:18px}
+.alt{position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:26px;background:var(--card2);overflow:hidden;font-weight:600}
+#prev{display:block;width:100%;max-height:30dvh;object-fit:contain;border-radius:18px;background:#000;margin:12px 0}
+#lines p{margin:0;padding:12px 0;border-top:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font-size:20px;font-weight:600;line-height:1.3}
+#lines small{display:block;font-size:15px;font-weight:400;color:var(--soft);margin-top:4px}
+#sm{margin:12px 0;font-weight:600;color:var(--mint)}
+@media(max-height:600px){.mic{height:60px}.tools{margin-top:6px}header{padding:6px 14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,dialog[open]{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="g" aria-hidden="true"></canvas>
+<main class="app" id="app">
+<header><img src="../icon-192.png" alt="" width="36" height="36">24/24 ONE WORLD<button id="lit" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span><b id="nlit">0</b>/114</span></button></header>
+<section class="say" aria-live="polite">
+<p id="big"></p><p id="small"></p><p id="back" hidden></p>
+<div class="tools"><button class="r" id="wr" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L20 7l-3-3L5 16z"/></svg></button><button class="r" id="sp" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 8a5 5 0 0 1 0 8"/></svg></button><button class="r" id="fl" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 3v5h-5M20 15a8 8 0 0 1-14 3l-2-2M4 21v-5h5"/></svg></button><button class="r" id="chk" type="button" hidden>≈</button></div>
+</section>
+<nav class="dock"><button class="mic" id="mme" type="button"></button><label class="shot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><input type="file" id="cam" accept="image/*" capture="environment"></label><button class="mic" id="myou" type="button"></button></nav>
+</main>
+<dialog id="world"><div class="head"><label><span id="lmine"></span><select id="me"></select></label><button class="r" type="button" data-x><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><input id="find" type="search" autocomplete="off"><div id="all"></div><nav class="links"><a href="../?app=1" id="a0"></a><a href="../monde/pro/">Pro</a><a href="../#cgu" id="a1"></a><a href="../#confidentialite" id="a2"></a><a href="../#mentions" id="a3"></a></nav></dialog>
+<dialog id="write"><form id="wf"><div class="head"><b id="wl"></b><button class="r" type="button" data-x><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><textarea id="wt" maxlength="200"></textarea><button class="go" id="wgo"></button></form></dialog>
+<dialog id="scan"><div class="head"><b id="sl"></b><button class="r" type="button" data-x><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><img id="prev" alt="" hidden><p id="sm" role="status"></p><div id="lines"></div><label class="alt"><span id="spick"></span><input type="file" id="pick" accept="image/*"></label></dialog>
+<script>/* Clé publique « anon », origine contrôlée et plafonnée par le serveur. */window.OW_DEMO={url:"https://wsgcumnaltdinchsdovs.supabase.co/functions/v1/ow-translate?demo=1",headers:{Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndzZ2N1bW5hbHRkaW5jaHNkb3ZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA3NzI3NDksImV4cCI6MjEwNjM0ODc0OX0.OOq5sII7a5_KJWe5E0czhSSuyaQP4gTPFYNv_LhS68s",apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndzZ2N1bW5hbHRkaW5jaHNkb3ZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA3NzI3NDksImV4cCI6MjEwNjM0ODc0OX0.OOq5sII7a5_KJWe5E0czhSSuyaQP4gTPFYNv_LhS68s"}};</script>
+<script src="../everywhere/config.js"></script>
+<script src="../everywhere/traduction/langues.js"></script>
+<script src="../everywhere/micro.js?v=3"></script>
+<script src="../everywhere/traduction/nuances.js?v=1"></script>
+<script src="moteur.js?v=1"></script>
+<script src="mots.js?v=1"></script>
+<script src="globe.js?v=1"></script>
+<script src="appli.js?v=2"></script>
+</body>
+</html>
