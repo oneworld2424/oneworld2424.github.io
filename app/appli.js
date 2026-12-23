@@ -59,22 +59,22 @@
   function count() { $("nlit").textContent = Object.keys(lit).length; globe.light(lit); }
   function paint() {
     document.documentElement.lang = L.me; globe.home(L.me); globe.select(L.you); mics(); labels(); count();
-    $("lmine").textContent = t("mine"); $("find").placeholder = t("find"); $("find").setAttribute("aria-label", t("find")); $("wgo").textContent = t("tr"); $("spick").textContent = t("pick"); $("a0").textContent = t("acc"); t("legal").forEach(function (x, i) { $("a" + (i + 1)).textContent = x; });
-    [["wr", "tr"], ["cam", "pick"], ["pick", "pick"], ["lit", "find"]].forEach(function (x) { $(x[0]).setAttribute("aria-label", t(x[1])); }); $("sp").setAttribute("aria-label", "♪ " + W[L.you].n); $("fl").setAttribute("aria-label", "↻"); $("chk").setAttribute("aria-label", "≈ " + W[L.me].n);
+    $("lmine").textContent = t("mine"); $("find").placeholder = t("find"); $("find").setAttribute("aria-label", t("find")); $("wgo").textContent = t("tr"); $("a0").textContent = t("acc"); t("legal").forEach(function (x, i) { $("a" + (i + 1)).textContent = x; });
+    [["wr", "tr"], ["cam", "pick"], ["pick", "pick"], ["snap", "pick"], ["lit", "find"]].forEach(function (x) { $(x[0]).setAttribute("aria-label", t(x[1])); }); $("sp").setAttribute("aria-label", "♪ " + W[L.you].n); $("fl").setAttribute("aria-label", "↻"); $("chk").setAttribute("aria-label", "≈ " + W[L.me].n);
     document.querySelectorAll("[data-x]").forEach(function (b) { b.setAttribute("aria-label", t("close")); });
   }
   function labels() { $("t1").lastChild.textContent = t("say"); $("t3").lastChild.textContent = t("msg"); }
   function quiet() { var c = ctl; ctl = null; side = ""; if (c) c.annuler(); O.arreterLecture(); mics(); }
-  function scanner() { quiet(); job++; $("lines").textContent = ""; $("sm").textContent = ""; $("prev").hidden = true; $("sl").textContent = W[L.you].n + " → " + W[L.me].n; open($("scan")); $("scan").scrollTop = 0; }
   function choose(c) { if (!known(c)) return; quiet(); run++; if (c === L.me) L.me = L.you; L.you = c; put("ow_me", L.me); put("ow_you", L.you); buzz(16); paint(); idle(); globe.go(c); globe.burst(c); }
   function setMine(c) { quiet(); run++; if (c === L.you) L.you = L.me; L.me = c; put("ow_me", L.me); put("ow_you", L.you); paint(); idle(); globe.go(L.you); list(); }
   function why(e) { var c = e && e.message; return c === "OFFLINE" || c === "NETWORK" || c === "TIMEOUT" ? t("net") : /LIMIT|QUOTA|FULL/.test(c || "") ? t("limit") : t("retry"); }
 
-  function send(s, said) {
+  // auto : texte tapé, sa langue est reconnue par l'IA (« und » = à déterminer) au lieu d'être supposée.
+  function send(s, said, auto) {
     said = String(said || "").trim(); if (!said) { idle(); return; }
     var from = L[s], to = L[other(s)], n = ++run; last = null; tools(); globe.shrink(true);
     big(said, from); small(t("wait")); globe.beam(from, to, true); globe.go(to);
-    M.translateDetaille(said, from, to, { tone: "auto", registre: "auto", budgetMs: 12000 }).then(function (r) {
+    M.translateDetaille(said, auto ? "und" : from, to, { tone: "auto", registre: "auto", budgetMs: 12000 }).then(function (r) {
       if (n !== run) return; var far = L.you;
       last = { from: from, to: to, src: said, out: r.texte, weak: !!(r.doutes && r.doutes.length) || !SOLID[base(from)] || !SOLID[base(to)] };
       globe.beam(from, to); globe.burst(to); big(r.texte, to, "in"); small(said, from); tools(); buzz([12, 40, 24]); read(r.texte, to);
@@ -103,7 +103,7 @@
 
   $("mme").onclick = function () { talk("me"); }; $("myou").onclick = function () { talk("you"); };
   $("t2").onclick = scanner; $("t1").onclick = function () { talk("me"); };
-  $("wr").onclick = function () { write("me"); }; $("wf").onsubmit = function (e) { e.preventDefault(); var x = $("wt").value; if (!x.trim()) { $("wt").focus(); return; } $("write").close(); send(writer, x); };
+  $("wr").onclick = function () { write("me"); }; $("wf").onsubmit = function (e) { e.preventDefault(); var x = $("wt").value; if (!x.trim()) { $("wt").focus(); return; } $("write").close(); send(writer, x, true); };
   $("wt").onkeydown = function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("wf").requestSubmit(); } };
   $("sp").onclick = function () { if (last) read(last.out, last.to, true); }; $("fl").onclick = function () { $("app").classList.toggle("flip"); };
   $("chk").onclick = function () { if (!last) return; var n = run, x = last; $("back").hidden = false; $("back").textContent = "≈ …"; M.translateDetaille(x.out, x.to, x.from, { tone: "auto", budgetMs: 12000 }).then(function (r) { if (n === run) { $("back").textContent = "≈ " + r.texte; $("back").lang = x.from; } }, function (e) { if (n === run) $("back").textContent = why(e); }); };
@@ -111,12 +111,14 @@
   $("find").oninput = list; $("me").onchange = function () { setMine(this.value); };
   $("all").onclick = function (e) { var b = e.target.closest("[data-c]"); if (b) { $("world").close(); choose(b.dataset.c); } };
   document.querySelectorAll("dialog").forEach(function (d) { d.addEventListener("click", function (e) { if (e.target === d || e.target.closest("[data-x]")) d.close(); }); });
-  $("scan").addEventListener("close", function () { job++; });
 
-  // ---------- Photo : le téléphone lit le texte, l'IA le traduit dans ma langue ----------
+  // ---------- Scan : la caméra lit, reconnaît l'écriture et la langue, et la traduction s'écrit sur l'image ----------
   var OCR = { "zh-TW": "chi_tra", mg: "eng", fr: "fra", en: "eng", es: "spa", pt: "por", de: "deu", it: "ita", nl: "nld", pl: "pol", ro: "ron", cs: "ces", sv: "swe", da: "dan", no: "nor", fi: "fin", hu: "hun", el: "ell", tr: "tur", ru: "rus", uk: "ukr", bg: "bul", sr: "srp", hr: "hrv",
     zh: "chi_sim", ja: "jpn", ko: "kor", ar: "ara", fa: "fas", he: "heb", ur: "urd", hi: "hin", bn: "ben", ta: "tam", te: "tel", mr: "mar", gu: "guj", pa: "pan", th: "tha", vi: "vie", id: "ind", ms: "msa", tl: "tgl", sw: "swa", am: "amh" };
-  var job = 0, lib = null;
+  // Écriture reconnue par le lecteur → modèle de lecture.
+  var SCRIPT = { Cyrillic: "rus", Arabic: "ara", Han: "chi_sim", HanS: "chi_sim", HanT: "chi_tra", Japanese: "jpn", Hiragana: "jpn", Katakana: "jpn", Hangul: "kor", Korean: "kor", Devanagari: "hin", Greek: "ell", Hebrew: "heb", Thai: "tha", Bengali: "ben", Tamil: "tam", Telugu: "tel", Kannada: "kan", Malayalam: "mal", Gujarati: "guj", Gurmukhi: "pan", Georgian: "kat", Armenian: "hye", Ethiopic: "amh", Khmer: "khm", Lao: "lao", Myanmar: "mya", Sinhala: "sin" };
+  var LATIN = /^(eng|fra|spa|por|deu|ita|nld|pol|ron|ces|swe|dan|nor|fin|hun|tur|hrv|vie|ind|msa|tgl|swa)$/;
+  var job = 0, lib = null, osd = null, reader = null, rkey = "", cam = null, timer = 0, frame = null, calm = 0, wait = false, said = "", busy = false;
   function loadLib() {
     if (window.Tesseract) return Promise.resolve(window.Tesseract);
     return lib = lib || new Promise(function (ok, ko) {
@@ -126,41 +128,81 @@
     });
   }
   function limit(p, ms) { return new Promise(function (ok, ko) { var t = setTimeout(function () { ko(new Error("LENT")); }, ms); p.then(function (v) { clearTimeout(t); ok(v); }, function (e) { clearTimeout(t); ko(e); }); }); }
-  function shrink(f) {
-    return new Promise(function (ok, ko) {
-      var u = URL.createObjectURL(f), i = new Image();
-      i.onload = function () { var k = Math.min(1, 1600 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement("canvas"); c.width = Math.max(1, i.naturalWidth * k); c.height = Math.max(1, i.naturalHeight * k);
-        var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(function (b) { b ? ok(b) : ko(new Error("IMG")); }, "image/jpeg", .85); };
-      i.onerror = function () { URL.revokeObjectURL(u); ko(new Error("IMG")); }; i.src = u;
-    });
+  function opts(n) { return { workerPath: "../everywhere/traduction/ocr-worker.js", workerBlobURL: false, logger: function (m) { if (n && busy && m && m.status === "recognizing text") $("sm").textContent = Math.round((m.progress || 0) * 100) + " %"; } }; }
+  function latin() { var a = []; [L.you, L.me, "fr", "en"].forEach(function (c) { var m = OCR[base(c)]; if (m && LATIN.test(m) && a.indexOf(m) < 0 && a.length < 3) a.push(m); }); return a; }
+  function sight() { return osd = osd || loadLib().then(function (X) { var o = opts(false); o.legacyCore = o.legacyLang = true; return X.createWorker("osd", 0, o); }).catch(function (e) { osd = null; throw e; }); }
+  function eyes(m) { var k = m.join("+"); if (reader && rkey === k) return reader; var old = reader; rkey = k; if (old) old.then(function (w) { w.terminate(); }, function () {}); return reader = loadLib().then(function (X) { return X.createWorker(m, 1, opts(true)); }).catch(function (e) { if (rkey === k) { reader = null; rkey = ""; } throw e; }); }
+  function sleep() { [osd, reader].forEach(function (p) { if (p) p.then(function (w) { w.terminate(); }, function () {}); }); osd = reader = null; rkey = ""; }
+  function view(live) { $("vid").hidden = !live || !cam; $("shot").hidden = live; $("ray").style.display = live && !cam ? "none" : ""; if (live) { $("lines").hidden = $("ssay").hidden = true; $("lines").textContent = ""; $("sm").textContent = ""; calm = 0; frame = null; } $("camb").hidden = !live || !!cam; }
+  function dark() { clearInterval(timer); if (cam) { cam.getTracks().forEach(function (x) { x.stop(); }); cam = null; } $("vid").srcObject = null; }
+  function scanner() {
+    quiet(); var n = ++job; dark(); wait = false; busy = false; $("sl").textContent = "→ " + W[L.me].n; view(true); open($("scan"));
+    sight().catch(function () {}); eyes(latin()).catch(function () {});
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { view(true); return; }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false }).then(function (st) {
+      if (n !== job) { st.getTracks().forEach(function (x) { x.stop(); }); return; } cam = st; var v = $("vid"); v.srcObject = st; v.play().catch(function () {}); view(true); timer = setInterval(look, 260);
+    }, function () { if (n === job) view(true); });
   }
-  // Lignes regroupées en morceaux de 190 caractères au plus (limite du serveur), sans couper un mot.
-  function chunks(t) {
-    var out = [], cur = "";
-    t.split(/\n+/).map(function (x) { return x.replace(/\s+/g, " ").trim(); }).filter(function (x) { return /[\p{L}\p{N}]/u.test(x); }).forEach(function (l) {
-      while (l.length > 190) { var k = l.lastIndexOf(" ", 190); if (k < 40) k = 190; if (cur) { out.push(cur); cur = ""; } out.push(l.slice(0, k)); l = l.slice(k).trim(); }
-      if (cur && cur.length + l.length + 1 > 190) { out.push(cur); cur = ""; }
-      cur = cur ? cur + "\n" + l : l;
-    });
-    if (cur) out.push(cur); return out;
+  // La photo se prend seule quand l'image ne bouge plus et qu'elle est nette.
+  function look() {
+    var v = $("vid"); if (busy || !cam || $("vid").hidden || !v.videoWidth) return;
+    var c = document.createElement("canvas"), g; c.width = 64; c.height = 64; g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(v, 0, 0, 64, 64); var d = g.getImageData(0, 0, 64, 64).data, a = new Uint8Array(4096), i, move = 0, edge = 0;
+    for (i = 0; i < 4096; i++) a[i] = (d[i * 4] + d[i * 4 + 1] * 2 + d[i * 4 + 2]) >> 2;
+    for (i = 1; i < 4096; i++) { edge += Math.abs(a[i] - a[i - 1]); if (frame) move += Math.abs(a[i] - frame[i]); }
+    if (!frame) { frame = a; return; } move /= 4096; edge /= 4096; frame = a;
+    if (move > 14) wait = false; calm = move < 6 && edge > 5 ? calm + 1 : 0; if (calm >= 4 && !wait) { calm = 0; wait = true; snap(true); }
   }
+  function toCanvas(src, w, h) { var k = Math.min(1, 1500 / Math.max(w, h)), c = $("shot"), g; c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k)); g = c.getContext("2d", { willReadFrequently: true }); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(src, 0, 0, c.width, c.height); return c; }
+  function snap(auto) { var v = $("vid"); if (busy) return; if (!$("shot").hidden) { job++; wait = false; view(true); return; } if (!cam || !v.videoWidth) { if (!auto) $("camb").hidden = false; return; } toCanvas(v, v.videoWidth, v.videoHeight); work(auto); }
   function photo(f) {
-    if (!f) return; quiet(); var n = ++job, from = L.you, to = L.me, w = null, sm = $("sm"), stop = function () { if (w) { try { w.terminate(); } catch (e) { /* arrêté */ } w = null; } };
-    $("lines").textContent = ""; $("prev").hidden = true; $("sl").textContent = W[from].n + " → " + W[to].n; sm.textContent = "…"; open($("scan"));
-    shrink(f).then(function (b) {
-      if (n !== job) return null; var p = $("prev"); if (p.src) URL.revokeObjectURL(p.src); p.src = URL.createObjectURL(b); p.hidden = false;
-      return limit(loadLib().then(function (X) {
-        return X.createWorker(OCR[from === "zh-TW" ? from : base(from)] || "eng", 1, { workerPath: "../everywhere/traduction/ocr-worker.js", workerBlobURL: false, logger: function (m) { if (n === job && m && m.status === "recognizing text") sm.textContent = Math.round((m.progress || 0) * 100) + " %"; } });
-      }).then(function (x) { w = x; if (n !== job) { stop(); return null; } return x.recognize(b); }), 90000);
-    }).then(function (r) {
-      stop(); if (n !== job || !r) return null; var c = chunks(String((r.data && r.data.text) || "")); if (!c.length) { sm.textContent = t("photo"); return null; }
-      sm.textContent = t("wait");
-      return c.reduce(function (p, x) { return p.then(function () { if (n !== job) return null;
-        return M.translateDetaille(x, from, to, { tone: "auto", budgetMs: 12000 }).then(function (r2) { if (n !== job) return; var e = document.createElement("p"), s = document.createElement("small"); e.dir = "auto"; e.lang = to; e.textContent = r2.texte; s.textContent = x; s.lang = from; s.dir = "auto"; e.append(s); $("lines").append(e); }); }); }, Promise.resolve())
-        .then(function () { if (n === job) { sm.textContent = ""; if (!lit[from]) { lit[from] = 1; put("ow_lit", JSON.stringify(lit)); count(); } } }, function (e) { if (n === job) sm.textContent = why(e); });
-    }).catch(function () { stop(); if (n === job) sm.textContent = navigator.onLine === false ? t("net") : t("photo"); });
+    if (!f) return; var n = ++job, u = URL.createObjectURL(f), i = new Image(); open($("scan")); $("sm").textContent = "…";
+    i.onload = function () { URL.revokeObjectURL(u); if (n === job) { toCanvas(i, i.naturalWidth, i.naturalHeight); work(false); } }; i.onerror = function () { URL.revokeObjectURL(u); if (n === job) $("sm").textContent = t("photo"); }; i.src = u;
   }
+  function rows(r) {
+    var o = [], b = r && r.data && r.data.blocks || []; b.forEach(function (x) { (x.paragraphs || []).forEach(function (y) { (y.lines || []).forEach(function (z) { var s = String(z.text || "").replace(/\s+/g, " ").trim(); if (z.confidence > 45 && /\p{L}{2,}|\p{Script=Han}|\p{Script=Hangul}/u.test(s)) o.push({ s: s, b: z.bbox, c: z.confidence }); }); }); }); return o;
+  }
+  function score(a) { return a.reduce(function (p, x) { return p + x.s.length * x.c; }, 0); }
+  // Lignes voisines regroupées (190 caractères au plus, limite du serveur).
+  function packs(a) { var o = [], cur = [], n = 0; a.forEach(function (x) { if (x.s.length > 190) x.s = x.s.slice(0, 190); if (cur.length && n + x.s.length + 1 > 190) { o.push(cur); cur = []; n = 0; } cur.push(x); n += x.s.length + 1; }); if (cur.length) o.push(cur); return o; }
+  function paintOn(b, s) {
+    var c = $("shot"), g = c.getContext("2d"), x = Math.max(0, b.x0 - 5), y = Math.max(0, b.y0 - 4), w = Math.min(c.width - x, b.x1 - b.x0 + 10), h = Math.min(c.height - y, b.y1 - b.y0 + 8), d, i, m = [], q; if (w < 4 || h < 4) return;
+    d = g.getImageData(x, y, w, Math.min(3, h)).data; for (i = 0; i < d.length; i += 4) m.push([d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11, d[i], d[i + 1], d[i + 2]]); m.sort(function (p, r) { return p[0] - r[0]; }); q = m[m.length >> 1];
+    g.fillStyle = "rgb(" + q[1] + "," + q[2] + "," + q[3] + ")"; g.fillRect(x, y, w, h); g.fillStyle = q[0] > 128 ? "#06231a" : "#8dffd8"; g.textBaseline = "middle"; g.textAlign = "left";
+    var f = Math.min(h * .8, 90), ls, wrap = function () { g.font = "700 " + f + "px Inter,system-ui,sans-serif"; var o = [], cur = ""; s.split(/(\s+)/).forEach(function (p) { if (cur && g.measureText(cur + p).width > w - 8) { o.push(cur.trim()); cur = p.trim(); } else cur += p; }); if (cur.trim()) o.push(cur.trim()); return o; };
+    for (ls = wrap(); f > 9 && (ls.length * f * 1.12 > h || ls.some(function (p) { return g.measureText(p).width > w - 6; })); ls = wrap()) f *= .92;
+    ls.forEach(function (p, k) { g.fillText(p, x + 4, y + h / 2 + (k - (ls.length - 1) / 2) * f * 1.12, w); });
+  }
+  function same(a, b) { var z = function (x) { return x.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ""); }; return z(a) === z(b); }
+  function work(auto) {
+    var n = ++job, c = $("shot"), sm = $("sm"), to = L.me, sc = "", err = function (x) { busy = false; if (n !== job) return; if (auto) { view(true); return; } sm.textContent = x; };
+    busy = true; view(false); $("ray").style.display = ""; sm.textContent = "…"; buzz(14);
+    limit(sight().then(function (w) { return w.detect(c); }).then(function (r) { var d = r.data || {}; sc = (d.script_confidence || 0) > .4 ? d.script : ""; }, function () { sc = ""; }), 25000).catch(function () {}).then(function () {
+      if (n !== job) return null; var own = OCR[L.you === "zh-TW" ? L.you : base(L.you)], first = SCRIPT[sc] ? [SCRIPT[sc] === "rus" && /^(ukr|bul|srp)$/.test(own) || SCRIPT[sc] === "ara" && /^(fas|urd)$/.test(own) || SCRIPT[sc] === "chi_sim" && /^(chi_tra|jpn)$/.test(own) ? own : SCRIPT[sc], "eng"] : latin();
+      var run = function (m) { return eyes(m).then(function (w) { return w.recognize(c, {}, { blocks: true, text: true }); }).then(rows); };
+      return limit(run(first).then(function (a) { // écriture non reconnue et presque rien de lu : on essaie celle du globe
+        if (n === job && score(a) < 600 && !SCRIPT[sc] && own && !LATIN.test(own)) return run([own, "eng"]).then(function (b) { return score(b) > score(a) ? b : a; }); return a; }), 90000);
+    }).then(function (a) {
+      if (n !== job || !a) { busy = false; return null; } if (!a.length) { err(t("photo")); return null; }
+      sm.textContent = t("wait"); var all = [], P = packs(a), ask = function (g) { return M.translateDetaille(g.map(function (x) { return x.s; }).join("\n"), "und", to, { tone: "auto", budgetMs: 12000 }); };
+      return ask(P[0]).then(function (r) { // déjà dans ma langue : on traduit vers celle du globe
+        if (same(r.texte, P[0].map(function (x) { return x.s; }).join(" "))) { to = L.you; return ask(P[0]); } return r;
+      }).then(function (r0) { $("sl").textContent = "→ " + W[to].n;
+        return P.reduce(function (p, g, i) { return p.then(function () { if (n !== job) return null; return (i ? ask(g) : Promise.resolve(r0)).then(function (r) { if (n !== job) return;
+          var l = r.texte.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean), add = function (x, y) { var e = document.createElement("p"), q = document.createElement("small"); e.dir = q.dir = "auto"; e.lang = to; e.textContent = x; q.textContent = y; e.append(q); $("lines").append(e); all.push(x); };
+          if (l.length === g.length) g.forEach(function (x, k) { paintOn(x.b, l[k]); add(l[k], x.s); });
+          else { paintOn(g.reduce(function (z, x) { return { x0: Math.min(z.x0, x.b.x0), y0: Math.min(z.y0, x.b.y0), x1: Math.max(z.x1, x.b.x1), y1: Math.max(z.y1, x.b.y1) }; }, g[0].b), r.texte.replace(/\s+/g, " ")); add(r.texte, g.map(function (x) { return x.s; }).join(" ")); }
+          $("lines").hidden = false; }); }); }, Promise.resolve());
+      }).then(function () { busy = false; if (n !== job) return; said = all.join(". "); sm.textContent = ""; $("ray").style.display = "none"; $("ssay").hidden = !voiced(to); $("ssay").dataset.c = to; buzz([12, 40, 24]); }, function (e) { busy = false; if (n !== job) return; $("ray").style.display = "none"; sm.textContent = why(e); });
+    }).catch(function () { $("ray").style.display = "none"; auto = false; err(navigator.onLine === false ? t("net") : t("photo")); });
+  }
+  $("snap").onclick = function () { snap(false); }; $("ssay").onclick = function () { read(said, this.dataset.c); };
+  $("shot").onclick = function () { $("lines").hidden = !$("lines").hidden && $("lines").childNodes.length > 0; };
+  $("scan").addEventListener("close", function () { job++; busy = false; dark(); O.arreterLecture(); setTimeout(function () { if (!$("scan").open) sleep(); }, 60000); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { if (cam) dark(); } else if ($("scan").open && !cam && $("shot").hidden) scanner(); });
   ["cam", "pick"].forEach(function (i) { $(i).onchange = function () { var f = this.files[0]; this.value = ""; photo(f); }; });
 
   paint(); idle(); globe.go(L.you);
+  // Essai réel du lecteur sans caméra : /app/?essai=fr|zh|ru (un menu dessiné, puis tout le chemin normal).
+  var demo = /[?&]essai=(\w+)/.exec(location.search);
+  if (demo) (function () { var X = { fr: ["Menu du jour", "Poulet grillé au citron", "Poisson à la vanille", "Attention : contient des arachides"], zh: ["今日菜单", "柠檬烤鸡", "香草鱼", "注意：含有花生"], ru: ["Меню дня", "Курица с лимоном", "Рыба с ванилью", "Внимание: содержит арахис"], vi: ["Thực đơn hôm nay", "Gà nướng chanh", "Cá sốt vani", "Chú ý: có chứa đậu phộng"] }[demo[1]] || [], c = document.createElement("canvas"), g = c.getContext("2d"); c.width = 1000; c.height = 760; g.fillStyle = "#f7f2e6"; g.fillRect(0, 0, 1000, 760); g.fillStyle = "#1b1310"; X.forEach(function (x, i) { g.font = (i ? "500 46px" : "700 72px") + " system-ui,sans-serif"; g.fillText(x, 70, 130 + i * 160); }); open($("scan")); toCanvas(c, 1000, 760); work(false); })();
 })();

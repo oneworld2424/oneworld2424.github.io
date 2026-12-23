@@ -80,7 +80,7 @@
       beams = beams.filter(function (b) { b.p = still ? 1 : (t - b.t0) / b.d; if (b.loop) return true; return b.p < 1.5; });
       beams.forEach(function (b) { var hp = b.loop ? b.p % 1.25 : b.p, A = S[b.a].v, Z = S[b.b].v; for (var j = 0; j <= 46; j++) { var u = j / 46, q = proj(arc(A, Z, u, .3)); if (q[2] < 0 && q[0] * q[0] + q[1] * q[1] < 1) continue; var d = hp - u; dot(cx + q[0] * r, cy - q[1] * r, d > 0 && d < .28 ? 4.6 - d * 11 : 1.2, d > 0 && d < .28 ? "#ffffff" : "#6ff0c0", d > 0 && d < .28 ? 1 : .4); } });
       rings = rings.filter(function (x) { return t - x.t0 < 1100; });
-      rings.forEach(function (x) { var q = proj(S[x.c].v), u = (t - x.t0) / 1100; if (q[2] < 0) return; c.globalAlpha = 1 - u; c.strokeStyle = "#6ff0c0"; c.lineWidth = 3; for (var j = 1; j < 4; j++) { c.beginPath(); c.arc(cx + q[0] * r, cy - q[1] * r, 6 + u * 46 * j, 0, 7); c.stroke(); } });
+      rings.forEach(function (x) { var q = proj(S[x.c].v), u = Math.max(0, (t - x.t0) / 1100); if (q[2] < 0) return; c.globalAlpha = 1 - u; c.strokeStyle = "#6ff0c0"; c.lineWidth = 3; for (var j = 1; j < 4; j++) { c.beginPath(); c.arc(cx + q[0] * r, cy - q[1] * r, 6 + u * 46 * j, 0, 7); c.stroke(); } });
       // noms des langues, sans se chevaucher
       lab.sort(function (x, y) { return y[3] - x[3]; }); var put = [], n = 0; c.textAlign = "center";
       for (i = 0; i < lab.length && n < 9; i++) {
