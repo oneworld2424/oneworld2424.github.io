@@ -33,7 +33,8 @@ header img{width:36px;height:36px;border-radius:50%}
 #lit b{color:var(--mint)}
 .say{margin-top:auto;padding:46px 20px 12px;background:linear-gradient(transparent,var(--bg) 34%);transition:transform .45s cubic-bezier(.2,.9,.3,1)}
 .flip .say{transform:rotate(180deg);background:var(--bg);padding:16px 20px}
-#big{margin:0;max-height:31dvh;overflow-y:auto;pointer-events:auto;font-weight:700;font-size:clamp(27px,8.4vw,46px);line-height:1.13;letter-spacing:-.02em;overflow-wrap:anywhere;color:var(--mint)}
+#big,#small{scrollbar-width:none}#big::-webkit-scrollbar,#small::-webkit-scrollbar{display:none}
+#big{margin:0;padding-bottom:.12em;max-height:31dvh;overflow-y:auto;pointer-events:auto;font-weight:700;font-size:clamp(27px,8.4vw,46px);line-height:1.13;letter-spacing:-.02em;overflow-wrap:anywhere;color:var(--mint)}
 #big.long{font-size:clamp(20px,5.8vw,30px);line-height:1.22}
 #big.in{animation:in .5s cubic-bezier(.2,.9,.3,1)}
 @keyframes in{from{opacity:0;transform:translateY(-34px) scale(.94);filter:blur(7px)}}
