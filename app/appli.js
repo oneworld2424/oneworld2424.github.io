@@ -67,6 +67,8 @@
   function quiet() { var c = ctl; ctl = null; side = ""; if (c) c.annuler(); O.arreterLecture(); mics(); }
   function choose(c) { if (!known(c)) return; quiet(); run++; if (c === L.me) L.me = L.you; L.you = c; put("ow_me", L.me); put("ow_you", L.you); buzz(16); paint(); idle(); globe.go(c); globe.burst(c); }
   function setMine(c) { quiet(); run++; if (c === L.you) L.you = L.me; L.me = c; put("ow_me", L.me); put("ow_you", L.you); paint(); idle(); globe.go(L.you); list(); }
+  // L'IA gratuite est parfois trop lente : un deuxième essai part tout seul avant d'afficher un message.
+  function tr(x, from, to, o) { return M.translateDetaille(x, from, to, o).catch(function (e) { if (navigator.onLine === false || !/^(SERVER|TIMEOUT|NETWORK)$/.test(e && e.message)) throw e; return new Promise(function (ok) { setTimeout(ok, 500); }).then(function () { return M.translateDetaille(x, from, to, o); }); }); }
   function why(e) { var c = e && e.message; return c === "OFFLINE" || c === "NETWORK" || c === "TIMEOUT" ? t("net") : /LIMIT|QUOTA|FULL/.test(c || "") ? t("limit") : t("retry"); }
 
   // auto : texte tapé, sa langue est reconnue par l'IA (« und » = à déterminer) au lieu d'être supposée.
@@ -74,7 +76,7 @@
     said = String(said || "").trim(); if (!said) { idle(); return; }
     var from = L[s], to = L[other(s)], n = ++run; last = null; tools(); globe.shrink(true);
     big(said, from); small(t("wait")); globe.beam(from, to, true); globe.go(to);
-    M.translateDetaille(said, auto ? "und" : from, to, { tone: "auto", registre: "auto", budgetMs: 12000 }).then(function (r) {
+    tr(said, auto ? "und" : from, to, { tone: "auto", registre: "auto", budgetMs: 12000 }).then(function (r) {
       if (n !== run) return; var far = L.you;
       last = { from: from, to: to, src: said, out: r.texte, weak: !!(r.doutes && r.doutes.length) || !SOLID[base(from)] || !SOLID[base(to)] };
       globe.beam(from, to); globe.burst(to); big(r.texte, to, "in"); small(said, from); tools(); buzz([12, 40, 24]); read(r.texte, to);
@@ -106,7 +108,7 @@
   $("wr").onclick = function () { write("me"); }; $("wf").onsubmit = function (e) { e.preventDefault(); var x = $("wt").value; if (!x.trim()) { $("wt").focus(); return; } $("write").close(); send(writer, x, true); };
   $("wt").onkeydown = function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("wf").requestSubmit(); } };
   $("sp").onclick = function () { if (last) read(last.out, last.to, true); }; $("fl").onclick = function () { $("app").classList.toggle("flip"); };
-  $("chk").onclick = function () { if (!last) return; var n = run, x = last; $("back").hidden = false; $("back").textContent = "≈ …"; M.translateDetaille(x.out, x.to, x.from, { tone: "auto", budgetMs: 12000 }).then(function (r) { if (n === run) { $("back").textContent = "≈ " + r.texte; $("back").lang = x.from; } }, function (e) { if (n === run) $("back").textContent = why(e); }); };
+  $("chk").onclick = function () { if (!last) return; var n = run, x = last; $("back").hidden = false; $("back").textContent = "≈ …"; tr(x.out, x.to, x.from, { tone: "auto", budgetMs: 12000 }).then(function (r) { if (n === run) { $("back").textContent = "≈ " + r.texte; $("back").lang = x.from; } }, function (e) { if (n === run) $("back").textContent = why(e); }); };
   $("lit").onclick = function () { quiet(); $("find").value = ""; list(); open($("world")); $("world").scrollTop = 0; };
   $("find").oninput = list; $("me").onchange = function () { setMine(this.value); };
   $("all").onclick = function (e) { var b = e.target.closest("[data-c]"); if (b) { $("world").close(); choose(b.dataset.c); } };
@@ -159,7 +161,7 @@
     i.onload = function () { URL.revokeObjectURL(u); if (n === job) { toCanvas(i, i.naturalWidth, i.naturalHeight); work(false); } }; i.onerror = function () { URL.revokeObjectURL(u); if (n === job) $("sm").textContent = t("photo"); }; i.src = u;
   }
   function rows(r) {
-    var o = [], b = r && r.data && r.data.blocks || []; b.forEach(function (x) { (x.paragraphs || []).forEach(function (y) { (y.lines || []).forEach(function (z) { var s = String(z.text || "").replace(/\s+/g, " ").trim(); if (z.confidence > 45 && /\p{L}{2,}|\p{Script=Han}|\p{Script=Hangul}/u.test(s)) o.push({ s: s, b: z.bbox, c: z.confidence }); }); }); }); return o;
+    var o = [], b = r && r.data && r.data.blocks || []; b.forEach(function (x) { (x.paragraphs || []).forEach(function (y) { (y.lines || []).forEach(function (z) { var s = String(z.text || "").replace(/\s+/g, " ").replace(/([\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]) (?=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー])/gu, "$1").trim(); if (z.confidence > 45 && /\p{L}{2,}|\p{Script=Han}|\p{Script=Hangul}/u.test(s)) o.push({ s: s, b: z.bbox, c: z.confidence }); }); }); }); return o;
   }
   function score(a) { return a.reduce(function (p, x) { return p + x.s.length * x.c; }, 0); }
   // Lignes voisines regroupées (190 caractères au plus, limite du serveur).
@@ -185,7 +187,7 @@
         return next.reduce(function (p, m) { return p.then(function (best) { if (n !== job || best.sure) return best; return run([m]).then(function (b) { var z = score(b), l = b.reduce(function (p, x) { return p + x.s.length; }, 0); if (l > 5 && z / l > 70 && z > score(best) * .5) { b.sure = true; return b; } return best; }, function () { return best; }); }); }, Promise.resolve(a)); }), 90000);
     }).then(function (a) {
       if (n !== job || !a) { busy = false; return null; } if (!a.length) { err(t("photo")); return null; }
-      sm.textContent = t("wait"); var all = [], P = packs(a), ask = function (g) { return M.translateDetaille(g.map(function (x) { return x.s; }).join("\n"), "und", to, { tone: "auto", budgetMs: 12000 }); };
+      sm.textContent = t("wait"); var all = [], P = packs(a), ask = function (g) { return tr(g.map(function (x) { return x.s; }).join("\n"), "und", to, { tone: "auto", budgetMs: 12000 }); };
       return ask(P[0]).then(function (r) { // déjà dans ma langue : on traduit vers celle du globe
         if (same(r.texte, P[0].map(function (x) { return x.s; }).join(" "))) { to = L.you; return ask(P[0]); } return r;
       }).then(function (r0) { $("sl").textContent = "→ " + W[to].n;
