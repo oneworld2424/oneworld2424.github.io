@@ -140,10 +140,16 @@
   function scanner() {
     quiet(); var n = ++job; dark(); wait = false; busy = false; $("sl").textContent = "→ " + W[L.me].n; view(true); open($("scan"));
     sight().catch(function () {}); eyes(latin()).catch(function () {});
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { view(true); return; }
-    navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false }).then(function (st) {
-      if (n !== job) { st.getTracks().forEach(function (x) { x.stop(); }); return; } cam = st; var v = $("vid"); v.srcObject = st; v.play().catch(function () {}); view(true); timer = setInterval(look, 260);
-    }, function () { if (n === job) view(true); });
+    // Caméra refusée ou indisponible : le bouton vert ouvre l'appareil photo du téléphone, et l'écran le dit (jamais un écran noir muet).
+    var no = function () { if (n !== job) return; dark(); view(true); $("sm").textContent = base(L.me) === "fr" ? "Touche le bouton vert pour prendre la photo." : base(L.me) === "en" ? "Tap the green button to take the photo." : "📷 ↓"; };
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { no(); return; }
+    var got = false, ask = function (v) { return navigator.mediaDevices.getUserMedia({ video: v, audio: false }); };
+    $("camb").hidden = true; $("sm").textContent = "…";
+    ask({ facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } }).catch(function (e) { if (/NotAllowed|Security/.test(e && e.name)) throw e; return new Promise(function (ok) { setTimeout(ok, 700); }).then(function () { return ask(true); }); }).then(function (st) {
+      got = true; if (n !== job) { st.getTracks().forEach(function (x) { x.stop(); }); return; } cam = st; var v = $("vid"); v.srcObject = st; v.play().catch(function () {}); view(true); timer = setInterval(look, 260);
+      setTimeout(function () { if (n === job && cam && !v.videoWidth) no(); }, 5000); // caméra « ouverte » mais aucune image
+    }, no);
+    setTimeout(function () { if (n === job && !got) no(); }, 9000);
   }
   // La photo se prend seule quand l'image ne bouge plus et qu'elle est nette.
   function look() {
