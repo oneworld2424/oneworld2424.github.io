@@ -130,7 +130,7 @@
   function limit(p, ms) { return new Promise(function (ok, ko) { var t = setTimeout(function () { ko(new Error("LENT")); }, ms); p.then(function (v) { clearTimeout(t); ok(v); }, function (e) { clearTimeout(t); ko(e); }); }); }
   function opts(n) { return { workerPath: "../everywhere/traduction/ocr-worker.js", workerBlobURL: false, logger: function (m) { if (n && busy && m && m.status === "recognizing text") $("sm").textContent = Math.round((m.progress || 0) * 100) + " %"; } }; }
   function latin() { var a = []; [L.you, L.me, "fr", "en"].forEach(function (c) { var m = OCR[base(c)]; if (m && LATIN.test(m) && a.indexOf(m) < 0 && a.length < 3) a.push(m); }); return a; }
-  function sight() { return osd = osd || loadLib().then(function (X) { var o = opts(false); o.legacyCore = o.legacyLang = true; return X.createWorker("osd", 0, o); }).catch(function (e) { osd = null; throw e; }); }
+  function sight() { return osd = osd || loadLib().then(function (X) { var o = opts(false); o.legacyCore = o.legacyLang = true; return X.createWorker("osd", 0, o); }).then(function (w) { return w.setParameters({ min_characters_to_try: "4" }).then(function () { return w; }, function () { return w; }); }).catch(function (e) { osd = null; throw e; }); }
   function eyes(m) { var k = m.join("+"); if (reader && rkey === k) return reader; var old = reader; rkey = k; if (old) old.then(function (w) { w.terminate(); }, function () {}); return reader = loadLib().then(function (X) { return X.createWorker(m, 1, opts(true)); }).catch(function (e) { if (rkey === k) { reader = null; rkey = ""; } throw e; }); }
   function sleep() { [osd, reader].forEach(function (p) { if (p) p.then(function (w) { w.terminate(); }, function () {}); }); osd = reader = null; rkey = ""; }
   function view(live) { $("vid").hidden = !live || !cam; $("shot").hidden = live; $("ray").style.display = live && !cam ? "none" : ""; if (live) { $("lines").hidden = $("ssay").hidden = true; $("lines").textContent = ""; $("sm").textContent = ""; calm = 0; frame = null; } $("camb").hidden = !live || !!cam; }
@@ -174,13 +174,15 @@
   }
   function same(a, b) { var z = function (x) { return x.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ""); }; return z(a) === z(b); }
   function work(auto) {
-    var n = ++job, c = $("shot"), sm = $("sm"), to = L.me, sc = "", err = function (x) { busy = false; if (n !== job) return; if (auto) { view(true); return; } sm.textContent = x; };
+    var n = ++job, c = $("shot"), sm = $("sm"), to = L.me, sc = "", err = function (x) { busy = false; if (n !== job) return; $("ray").style.display = "none"; if (auto) { view(true); return; } sm.textContent = x; };
     busy = true; view(false); $("ray").style.display = ""; sm.textContent = "…"; buzz(14);
     limit(sight().then(function (w) { return w.detect(c); }).then(function (r) { var d = r.data || {}; sc = (d.script_confidence || 0) > .4 ? d.script : ""; }, function () { sc = ""; }), 25000).catch(function () {}).then(function () {
       if (n !== job) return null; var own = OCR[L.you === "zh-TW" ? L.you : base(L.you)], first = SCRIPT[sc] ? [SCRIPT[sc] === "rus" && /^(ukr|bul|srp)$/.test(own) || SCRIPT[sc] === "ara" && /^(fas|urd)$/.test(own) || SCRIPT[sc] === "chi_sim" && /^(chi_tra|jpn)$/.test(own) ? own : SCRIPT[sc], "eng"] : latin();
       var run = function (m) { return eyes(m).then(function (w) { return w.recognize(c, {}, { blocks: true, text: true }); }).then(rows); };
       return limit(run(first).then(function (a) { // écriture non reconnue et presque rien de lu : on essaie celle du globe
-        if (n === job && score(a) < 600 && !SCRIPT[sc] && own && !LATIN.test(own)) return run([own, "eng"]).then(function (b) { return score(b) > score(a) ? b : a; }); return a; }), 90000);
+        if (n !== job || SCRIPT[sc] && a.length || score(a) > 900 && score(a) / a.reduce(function (p, x) { return p + x.s.length; }, 0) > 72) return a;
+        var next = [own, "chi_sim", "ara", "hin"].filter(function (m, k, z) { return m && !LATIN.test(m) && z.indexOf(m) === k && first.indexOf(m) < 0; });
+        return next.reduce(function (p, m) { return p.then(function (best) { if (n !== job || best.sure) return best; return run([m]).then(function (b) { var z = score(b), l = b.reduce(function (p, x) { return p + x.s.length; }, 0); if (l > 5 && z / l > 70 && z > score(best) * .5) { b.sure = true; return b; } return best; }, function () { return best; }); }); }, Promise.resolve(a)); }), 90000);
     }).then(function (a) {
       if (n !== job || !a) { busy = false; return null; } if (!a.length) { err(t("photo")); return null; }
       sm.textContent = t("wait"); var all = [], P = packs(a), ask = function (g) { return M.translateDetaille(g.map(function (x) { return x.s; }).join("\n"), "und", to, { tone: "auto", budgetMs: 12000 }); };
@@ -204,5 +206,5 @@
   paint(); idle(); globe.go(L.you);
   // Essai réel du lecteur sans caméra : /app/?essai=fr|zh|ru (un menu dessiné, puis tout le chemin normal).
   var demo = /[?&]essai=(\w+)/.exec(location.search);
-  if (demo) (function () { var X = { fr: ["Menu du jour", "Poulet grillé au citron", "Poisson à la vanille", "Attention : contient des arachides"], zh: ["今日菜单", "柠檬烤鸡", "香草鱼", "注意：含有花生"], ru: ["Меню дня", "Курица с лимоном", "Рыба с ванилью", "Внимание: содержит арахис"], vi: ["Thực đơn hôm nay", "Gà nướng chanh", "Cá sốt vani", "Chú ý: có chứa đậu phộng"] }[demo[1]] || [], c = document.createElement("canvas"), g = c.getContext("2d"); c.width = 1000; c.height = 760; g.fillStyle = "#f7f2e6"; g.fillRect(0, 0, 1000, 760); g.fillStyle = "#1b1310"; X.forEach(function (x, i) { g.font = (i ? "500 46px" : "700 72px") + " system-ui,sans-serif"; g.fillText(x, 70, 130 + i * 160); }); open($("scan")); toCanvas(c, 1000, 760); work(false); })();
+  if (demo) (function () { var X = { fr: ["Menu du jour", "Poulet grillé au citron", "Poisson à la vanille", "Attention : contient des arachides"], zh: ["今日菜单", "柠檬烤鸡", "香草鱼", "注意：含有花生"], ru: ["Меню дня", "Курица с лимоном", "Рыба с ванилью", "Внимание: содержит арахис"], ar: ["قائمة اليوم", "دجاج مشوي بالليمون", "سمك بالفانيليا", "تنبيه: يحتوي على الفول السوداني"], ja: ["本日のメニュー", "鶏肉のレモン焼き", "魚のバニラソース", "注意：ピーナッツを含みます"], vi: ["Thực đơn hôm nay", "Gà nướng chanh", "Cá sốt vani", "Chú ý: có chứa đậu phộng"] }[demo[1]] || [], c = document.createElement("canvas"), g = c.getContext("2d"); c.width = 1000; c.height = 760; g.fillStyle = "#f7f2e6"; g.fillRect(0, 0, 1000, 760); g.fillStyle = "#1b1310"; X.forEach(function (x, i) { g.font = (i ? "500 46px" : "700 72px") + " system-ui,sans-serif"; g.fillText(x, 70, 130 + i * 160); }); open($("scan")); toCanvas(c, 1000, 760); work(false); })();
 })();
